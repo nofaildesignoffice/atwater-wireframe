@@ -174,13 +174,28 @@ button,input,select,textarea{font-family:inherit}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:0 32px;height:80px;flex-shrink:0;color:var(--green)}
 .drawer-head .brand-logo{width:138px;color:#014029}
 .drawer-close{width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#363636}
-.drawer-nav{padding:16px 32px 32px;flex:1}
+.drawer-nav{padding:8px 32px 0;flex-shrink:0}
 .drawer-nav>div{padding:20px 0;border-bottom:1px solid var(--border-light)}
 .drawer-nav .d1{font-size:var(--fs-h4);font-weight:700;color:#363636;letter-spacing:.02em}
-.drawer-nav ul{list-style:none;margin-top:8px}
+.drawer-nav .d1{display:flex;align-items:center;justify-content:space-between;width:100%;line-height:1.6}.drawer-nav button.d1{padding:0;border:0;background:none;text-align:left;cursor:pointer}.drawer-nav .d1 svg{width:20px;height:20px;transition:transform .3s}.drawer-nav .d1[aria-expanded=true] svg{transform:rotate(180deg)}
+.drawer-nav ul{list-style:none;margin-top:8px;animation:fadeDown .3s}
 .drawer-nav li a{display:block;padding:7px 0;font-size:var(--fs-body);color:var(--text-gray)}
 .drawer-nav li a:hover,.drawer-nav a[aria-current]{color:#363636;font-weight:700}
-.drawer-foot{padding:0 32px 32px;display:flex;justify-content:space-between;font-size:var(--fs-small);font-weight:600}
+.drawer-foot{margin-top:auto;padding:0 32px 32px;display:flex;justify-content:space-between;font-size:var(--fs-small);font-weight:600}
+/* 사이드 메뉴: 로그인 안내(메뉴 위) · 고객센터 안내(메뉴 아래) */
+.dw-acct{padding:8px 32px 0;flex-shrink:0}
+.dw-acct p{margin-bottom:12px;font-size:var(--fs-small);color:var(--text-gray)}
+.dw-btns{display:flex;gap:8px}
+.dw-btns a{flex:1;display:flex;align-items:center;justify-content:center;height:44px;border:1px solid #363636;border-radius:8px;background:#fff;font-size:var(--fs-small);font-weight:600;color:#363636;transition:background .3s,border-color .3s,color .3s}
+.dw-btns a:hover{background:var(--green);border-color:var(--green);color:#fff}
+.dw-cs{padding:26px 32px 36px;flex-shrink:0}
+.dw-cs h3{margin-bottom:10px;font-size:var(--fs-small);font-weight:700}
+.dw-tel{font-size:var(--fs-h4);font-weight:800;line-height:1.3;letter-spacing:-.01em;color:#363636}
+.dw-hour{margin:3px 0 14px;font-size:var(--fs-cap);color:var(--text-gray)}
+.dw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dw-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:1;padding:0 2px;border:1px solid var(--border-light);border-radius:12px;background:#fff;font-size:var(--fs-cap);line-height:1.35;text-align:center;color:var(--text-gray);transition:border-color .3s,color .3s}
+.dw-grid a:hover{border-color:#363636;color:#363636}
+.dw-grid svg{width:20px;height:20px;color:#363636;opacity:.75}
 .drawer-foot span{color:var(--text-gray)}
 /* 페이지 상단 */
 .cs-page{padding:72px 0 140px}
@@ -288,6 +303,7 @@ button,input,select,textarea{font-family:inherit}
 .acc .acc-q:hover .mk{background:var(--green)}
 .acc .acc-a{position:relative;padding:4px 54px 26px 28px;line-height:1.75;color:#505257;animation:fadeDown .35s}
 .acc .acc-a::before{left:8px;top:9px}
+.nt .q{display:flex;flex:1;align-items:baseline;min-width:0}.nt .faq-cat{flex-shrink:0;min-width:44px}.nt-date{flex-shrink:0;margin-left:auto;padding-left:20px;font-size:var(--fs-small);font-weight:400;color:var(--text-gray)}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}}
 /* 등장 효과 */
 .rv-on .rv-t{opacity:0;transform:translateY(32px);filter:blur(10px);transition:opacity .8s,transform 1s cubic-bezier(.22,1,.36,1),filter .9s}
@@ -298,11 +314,11 @@ footer{position:relative;overflow:hidden;isolation:isolate;padding:52px 0 24px;c
 /* 배경 사진: 파우치가 문의 버튼 아래, 정보 카드 위에 보이도록 크기와 위치를 맞춘다. 위쪽은 제목이 읽히게 어둡게 덮는다 */
 .ft-bg{position:absolute;inset:0;z-index:-1}.ft-bg img{position:absolute;top:0;left:50%;width:max(103%,1885px);max-width:none;height:auto;transform:translateX(-51%)}
 .ft-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,12,5,.6) 0,rgba(24,12,5,.42) 240px,rgba(24,12,5,0) 390px)}
-.ft-intro{position:relative;top:100px;z-index:2;text-align:center;padding:0 24px}
+.ft-intro{position:relative;top:94px;z-index:2;text-align:center;padding:0 24px}
 .ft-title{font-size:var(--fs-display);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:#fff}
 .ft-lead{margin-top:8px;font-size:var(--fs-body);line-height:1.5;color:rgba(255,255,255,.85);word-break:keep-all}
-.ft-cta{display:inline-flex;align-items:center;gap:32px;margin-top:18px;padding:5px 5px 5px 24px;border-radius:99px;background:var(--cream);color:#363636;font-weight:700;transition:background .3s}
-.ft-cta:hover{background:#fff}
+.ft-cta{display:inline-flex;align-items:center;gap:32px;margin-top:18px;padding:5px 5px 5px 24px;border-radius:99px;background:var(--bg-white);color:#363636;font-weight:700;transition:background .3s}
+.ft-cta:hover{background:var(--cream)}
 .ft-cta i,.ft-cta svg{width:20px;height:20px}
 .ft-cta span{width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .3s}
 .ft-cta:hover span{transform:translateX(-3px)}
@@ -330,20 +346,21 @@ footer .tbd{background:transparent;color:rgba(255,255,255,.85);border-color:rgba
 @media (max-width:768px){
  .nav .brand-logo{width:101px}.util{gap:18px}
  .cs-page{padding:48px 0 88px}.page-head{margin-bottom:40px}
- .drawer-head{height:60px;padding:0 24px}.drawer-nav{padding:8px 24px 24px}.drawer-foot{padding:0 24px 28px}
+ .drawer-head{height:60px;padding:0 24px}.drawer-nav{padding:4px 24px 0}.drawer-foot{padding:0 24px 28px}.dw-acct{padding:4px 24px 0}.dw-cs{padding:24px 24px 32px}
  .sp-bar{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:24px}
  .pill-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}.pill-tabs::-webkit-scrollbar{display:none}
  .search-box input{flex:1;width:auto;height:44px;font-size:16px}.search-box select{height:44px;font-size:16px}.search-box button{height:44px;padding:0 18px}.search-box button span{display:none}
  .board-top .btn-pill{height:44px}
- .board-top{flex-wrap:wrap;justify-content:flex-end;gap:12px;padding-bottom:14px;margin:0;border-bottom:1px solid #000}.board-top .search-box{flex:1 0 100%;min-width:0}.board-top .search-box select{min-width:0;max-width:42%;text-overflow:ellipsis}.board-top.faq-top{padding-bottom:0;margin-bottom:14px;border-bottom:0}
+ .board-top{flex-wrap:wrap;justify-content:flex-end;gap:12px;padding-bottom:14px;margin:0;border-bottom:1px solid #000}.board-top .search-box{flex:1 0 100%;min-width:0;flex-wrap:wrap}.board-top .search-box select{flex:1 0 100%;min-width:0}.board-top.faq-top{padding-bottom:0;margin-bottom:14px;border-bottom:0}
  .board-th,.row .no{display:none}
  .row{display:flex;flex-wrap:wrap;gap:8px 0;padding:18px 2px;text-align:left}
  .row .c,.row .tt{width:100%;padding:0}.row .m+.m::before{content:"·";margin:0 8px;color:var(--text-gray);font-weight:400}
  .view{padding:20px 18px 22px}
  .form-block{padding:28px 22px}.two{grid-template-columns:1fr}.field>input,.field textarea{font-size:16px}
+ .nt .q{display:block}.nt-date{display:block;margin-top:4px;padding:0}
  .acc{padding:6px 18px}.acc .acc-q{padding:18px 2px;gap:14px;}.mk{width:26px;height:26px}.acc .acc-a{padding:2px 4px 22px 26px;}
  footer{padding-top:48px}
- .ft-stage{height:250px;margin-top:18px}.ft-bg img{top:56px;width:1200px;-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent)}
+ .ft-intro{top:82px}.ft-stage{height:250px;margin-top:18px}.ft-bg img{top:56px;width:1200px;-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent)}
  .ft-box{margin:-56px 12px 0;padding:22px 20px;border-radius:24px}.ft-btns{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){.drawer,.drawer-dim,.ft-cta span{transition:none}}
@@ -365,7 +382,7 @@ footer.box-only{padding-top:24px}
 /* 흰 배경 + 짙은 카드 푸터: 서포트·컨택트·샵 (어바웃·메인·상품 상세는 기본 초록 푸터) */
 footer.ft-white{background:var(--bg-white)}
 .ft-white .ft-title,.ft-white .ft-lead{color:#363636}
-.ft-white .ft-cta:hover{background:#DFD3BC}
+.ft-white .ft-cta:hover{background:var(--cream)}
 .ft-white .ft-box{background:#09221D;-webkit-backdrop-filter:none;backdrop-filter:none!important;box-shadow:none}.ft-white .ft-box::before{display:none}
 footer.box-only .ft-box{margin-top:0}
 </style>
@@ -391,6 +408,7 @@ footer.box-only .ft-box{margin-top:0}
         <ul class="dropdown">
           <li><a href="P07-cs.html">고객센터</a></li>
           <li><a href="P07-1-faq.html">자주 하는 질문</a></li>
+          <li><a href="P07-2-notice.html">공지사항</a></li>
         </ul>
       </li>
       <li><a href="P08-contact.html">CONTACT</a></li>
@@ -406,13 +424,15 @@ footer.box-only .ft-box{margin-top:0}
 <div class="drawer-dim" id="drawerDim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="전체 메뉴" inert>
 <div class="drawer-head"><svg class="brand-logo" viewBox="0 0 1713 523" role="img" aria-label="ATWATER RESEARCH"><use href="#atwater-logo"/></svg><button class="drawer-close" id="drawerClose" aria-label="메뉴 닫기"><i data-lucide="x"></i></button></div>
+<div class="dw-acct"><p>로그인이 필요합니다.</p><div class="dw-btns"><a href="#">로그인</a><a href="#">회원가입</a></div></div>
 <nav class="drawer-nav">
-<div><a class="d1" href="P05-brand-story.html">ABOUT</a><ul><li><a href="P05-brand-story.html">브랜드 스토리</a></li><li><a href="P05-brand-story.html#research">리서치</a></li><li><a href="P05-brand-story.html#partners">파트너스</a></li></ul></div>
+<div><button type="button" class="d1" aria-expanded="false" aria-controls="dsubAbout">ABOUT<i data-lucide="chevron-down"></i></button><ul id="dsubAbout" hidden><li><a href="P05-brand-story.html">브랜드 스토리</a></li><li><a href="P05-brand-story.html#research">리서치</a></li><li><a href="P05-brand-story.html#partners">파트너스</a></li></ul></div>
 <div><a class="d1" href="P02-shop.html">SHOP</a></div>
-<div><a class="d1" href="P07-cs.html">SUPPORT</a><ul><li><a href="P07-cs.html">고객센터</a></li><li><a href="P07-1-faq.html">자주 하는 질문</a></li></ul></div>
+<div><button type="button" class="d1" aria-expanded="false" aria-controls="dsubSupport">SUPPORT<i data-lucide="chevron-down"></i></button><ul id="dsubSupport" hidden><li><a href="P07-cs.html">고객센터</a></li><li><a href="P07-1-faq.html">자주 하는 질문</a></li><li><a href="P07-2-notice.html">공지사항</a></li></ul></div>
 <div><a class="d1" href="P08-contact.html">CONTACT</a></div>
 </nav>
-<div class="drawer-foot"><a href="#">로그인 / 마이페이지</a><span>KO / EN</span></div>
+<div class="dw-cs"><h3>고객센터</h3><p class="dw-tel"><a href="tel:02-525-5545">02 525 5545</a></p><p class="dw-hour">운영시간 09:00~18:00</p><div class="dw-grid"><a href="P07-2-notice.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>공지사항</span></a><a href="P07-1-faq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>자주 하는 질문</span></a><a href="P07-cs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg><span>1:1 문의</span></a></div></div>
+<div class="drawer-foot"><span>KO / EN</span></div>
 </aside>
 
 
@@ -514,7 +534,10 @@ if(topBtn)topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 const lg=document.getElementById('lang'),lb=document.getElementById('langBtn');if(lg&&lb){lb.onclick=e=>{e.stopPropagation();const o=lg.classList.toggle('open');lb.setAttribute('aria-expanded',o)};lg.querySelectorAll('.lang-box a').forEach(a=>a.onclick=e=>{e.preventDefault();lg.querySelectorAll('.lang-box a').forEach(x=>x.classList.remove('on'));a.classList.add('on');lg.classList.remove('open')});document.addEventListener('click',e=>{if(!lg.contains(e.target))lg.classList.remove('open')})}
 // 사이드 메뉴
 (()=>{const r=document.documentElement,hb=document.getElementById('hamburger'),d=document.getElementById('drawer'),x=document.getElementById('drawerClose');
-const set=o=>{r.classList.toggle('drawer-open',o);hb.setAttribute('aria-expanded',o);d.inert=!o;if(o)setTimeout(()=>x.focus(),60);else hb.focus({preventScroll:true})};
+// 하위 메뉴는 열 때마다 접힌 상태로 시작하고, 상위 메뉴를 누르면 펼쳐진다
+const subs=[...d.querySelectorAll('button.d1')],sub=(b,o)=>{b.setAttribute('aria-expanded',o);document.getElementById(b.getAttribute('aria-controls')).hidden=!o};
+subs.forEach(b=>b.onclick=()=>sub(b,b.getAttribute('aria-expanded')!=='true'));
+const set=o=>{if(o)subs.forEach(b=>sub(b,false));r.classList.toggle('drawer-open',o);hb.setAttribute('aria-expanded',o);d.inert=!o;if(o)setTimeout(()=>x.focus(),60);else hb.focus({preventScroll:true})};
 hb.onclick=()=>set(true);x.onclick=()=>set(false);document.getElementById('drawerDim').onclick=()=>set(false);
 document.addEventListener('keydown',e=>{if(!r.classList.contains('drawer-open'))return;if(e.key==='Escape')set(false);
  if(e.key==='Tab'){const a=[...d.querySelectorAll('a,button')],f=a[0],l=a[a.length-1];if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}});

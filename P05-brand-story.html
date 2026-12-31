@@ -174,13 +174,28 @@ button,input,select,textarea{font-family:inherit}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:0 32px;height:80px;flex-shrink:0;color:var(--green)}
 .drawer-head .brand-logo{width:138px;color:#014029}
 .drawer-close{width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#363636}
-.drawer-nav{padding:16px 32px 32px;flex:1}
+.drawer-nav{padding:8px 32px 0;flex-shrink:0}
 .drawer-nav>div{padding:20px 0;border-bottom:1px solid var(--border-light)}
 .drawer-nav .d1{font-size:var(--fs-h4);font-weight:700;color:#363636;letter-spacing:.02em}
-.drawer-nav ul{list-style:none;margin-top:8px}
+.drawer-nav .d1{display:flex;align-items:center;justify-content:space-between;width:100%;line-height:1.6}.drawer-nav button.d1{padding:0;border:0;background:none;text-align:left;cursor:pointer}.drawer-nav .d1 svg{width:20px;height:20px;transition:transform .3s}.drawer-nav .d1[aria-expanded=true] svg{transform:rotate(180deg)}
+.drawer-nav ul{list-style:none;margin-top:8px;animation:fadeDown .3s}
 .drawer-nav li a{display:block;padding:7px 0;font-size:var(--fs-body);color:var(--text-gray)}
 .drawer-nav li a:hover,.drawer-nav a[aria-current]{color:#363636;font-weight:700}
-.drawer-foot{padding:0 32px 32px;display:flex;justify-content:space-between;font-size:var(--fs-small);font-weight:600}
+.drawer-foot{margin-top:auto;padding:0 32px 32px;display:flex;justify-content:space-between;font-size:var(--fs-small);font-weight:600}
+/* 사이드 메뉴: 로그인 안내(메뉴 위) · 고객센터 안내(메뉴 아래) */
+.dw-acct{padding:8px 32px 0;flex-shrink:0}
+.dw-acct p{margin-bottom:12px;font-size:var(--fs-small);color:var(--text-gray)}
+.dw-btns{display:flex;gap:8px}
+.dw-btns a{flex:1;display:flex;align-items:center;justify-content:center;height:44px;border:1px solid #363636;border-radius:8px;background:#fff;font-size:var(--fs-small);font-weight:600;color:#363636;transition:background .3s,border-color .3s,color .3s}
+.dw-btns a:hover{background:var(--green);border-color:var(--green);color:#fff}
+.dw-cs{padding:26px 32px 36px;flex-shrink:0}
+.dw-cs h3{margin-bottom:10px;font-size:var(--fs-small);font-weight:700}
+.dw-tel{font-size:var(--fs-h4);font-weight:800;line-height:1.3;letter-spacing:-.01em;color:#363636}
+.dw-hour{margin:3px 0 14px;font-size:var(--fs-cap);color:var(--text-gray)}
+.dw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dw-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:1;padding:0 2px;border:1px solid var(--border-light);border-radius:12px;background:#fff;font-size:var(--fs-cap);line-height:1.35;text-align:center;color:var(--text-gray);transition:border-color .3s,color .3s}
+.dw-grid a:hover{border-color:#363636;color:#363636}
+.dw-grid svg{width:20px;height:20px;color:#363636;opacity:.75}
 .drawer-foot span{color:var(--text-gray)}
 /* 페이지 상단 */
 .cs-page{padding:72px 0 140px}
@@ -288,6 +303,7 @@ button,input,select,textarea{font-family:inherit}
 .acc .acc-q:hover .mk{background:var(--green)}
 .acc .acc-a{position:relative;padding:4px 54px 26px 28px;line-height:1.75;color:#505257;animation:fadeDown .35s}
 .acc .acc-a::before{left:8px;top:9px}
+.nt .q{display:flex;flex:1;align-items:baseline;min-width:0}.nt .faq-cat{flex-shrink:0;min-width:44px}.nt-date{flex-shrink:0;margin-left:auto;padding-left:20px;font-size:var(--fs-small);font-weight:400;color:var(--text-gray)}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}}
 /* 등장 효과 */
 .rv-on .rv-t{opacity:0;transform:translateY(32px);filter:blur(10px);transition:opacity .8s,transform 1s cubic-bezier(.22,1,.36,1),filter .9s}
@@ -298,11 +314,11 @@ footer{position:relative;overflow:hidden;isolation:isolate;padding:52px 0 24px;c
 /* 배경 사진: 파우치가 문의 버튼 아래, 정보 카드 위에 보이도록 크기와 위치를 맞춘다. 위쪽은 제목이 읽히게 어둡게 덮는다 */
 .ft-bg{position:absolute;inset:0;z-index:-1}.ft-bg img{position:absolute;top:0;left:50%;width:max(103%,1885px);max-width:none;height:auto;transform:translateX(-51%)}
 .ft-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,12,5,.6) 0,rgba(24,12,5,.42) 240px,rgba(24,12,5,0) 390px)}
-.ft-intro{position:relative;top:100px;z-index:2;text-align:center;padding:0 24px}
+.ft-intro{position:relative;top:94px;z-index:2;text-align:center;padding:0 24px}
 .ft-title{font-size:var(--fs-display);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:#fff}
 .ft-lead{margin-top:8px;font-size:var(--fs-body);line-height:1.5;color:rgba(255,255,255,.85);word-break:keep-all}
-.ft-cta{display:inline-flex;align-items:center;gap:32px;margin-top:18px;padding:5px 5px 5px 24px;border-radius:99px;background:var(--cream);color:#363636;font-weight:700;transition:background .3s}
-.ft-cta:hover{background:#fff}
+.ft-cta{display:inline-flex;align-items:center;gap:32px;margin-top:18px;padding:5px 5px 5px 24px;border-radius:99px;background:var(--bg-white);color:#363636;font-weight:700;transition:background .3s}
+.ft-cta:hover{background:var(--cream)}
 .ft-cta i,.ft-cta svg{width:20px;height:20px}
 .ft-cta span{width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .3s}
 .ft-cta:hover span{transform:translateX(-3px)}
@@ -330,20 +346,21 @@ footer .tbd{background:transparent;color:rgba(255,255,255,.85);border-color:rgba
 @media (max-width:768px){
  .nav .brand-logo{width:101px}.util{gap:18px}
  .cs-page{padding:48px 0 88px}.page-head{margin-bottom:40px}
- .drawer-head{height:60px;padding:0 24px}.drawer-nav{padding:8px 24px 24px}.drawer-foot{padding:0 24px 28px}
+ .drawer-head{height:60px;padding:0 24px}.drawer-nav{padding:4px 24px 0}.drawer-foot{padding:0 24px 28px}.dw-acct{padding:4px 24px 0}.dw-cs{padding:24px 24px 32px}
  .sp-bar{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:24px}
  .pill-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}.pill-tabs::-webkit-scrollbar{display:none}
  .search-box input{flex:1;width:auto;height:44px;font-size:16px}.search-box select{height:44px;font-size:16px}.search-box button{height:44px;padding:0 18px}.search-box button span{display:none}
  .board-top .btn-pill{height:44px}
- .board-top{flex-wrap:wrap;justify-content:flex-end;gap:12px;padding-bottom:14px;margin:0;border-bottom:1px solid #000}.board-top .search-box{flex:1 0 100%;min-width:0}.board-top .search-box select{min-width:0;max-width:42%;text-overflow:ellipsis}.board-top.faq-top{padding-bottom:0;margin-bottom:14px;border-bottom:0}
+ .board-top{flex-wrap:wrap;justify-content:flex-end;gap:12px;padding-bottom:14px;margin:0;border-bottom:1px solid #000}.board-top .search-box{flex:1 0 100%;min-width:0;flex-wrap:wrap}.board-top .search-box select{flex:1 0 100%;min-width:0}.board-top.faq-top{padding-bottom:0;margin-bottom:14px;border-bottom:0}
  .board-th,.row .no{display:none}
  .row{display:flex;flex-wrap:wrap;gap:8px 0;padding:18px 2px;text-align:left}
  .row .c,.row .tt{width:100%;padding:0}.row .m+.m::before{content:"·";margin:0 8px;color:var(--text-gray);font-weight:400}
  .view{padding:20px 18px 22px}
  .form-block{padding:28px 22px}.two{grid-template-columns:1fr}.field>input,.field textarea{font-size:16px}
+ .nt .q{display:block}.nt-date{display:block;margin-top:4px;padding:0}
  .acc{padding:6px 18px}.acc .acc-q{padding:18px 2px;gap:14px;}.mk{width:26px;height:26px}.acc .acc-a{padding:2px 4px 22px 26px;}
  footer{padding-top:48px}
- .ft-stage{height:250px;margin-top:18px}.ft-bg img{top:56px;width:1200px;-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent)}
+ .ft-intro{top:82px}.ft-stage{height:250px;margin-top:18px}.ft-bg img{top:56px;width:1200px;-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent)}
  .ft-box{margin:-56px 12px 0;padding:22px 20px;border-radius:24px}.ft-btns{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){.drawer,.drawer-dim,.ft-cta span{transition:none}}
@@ -365,7 +382,7 @@ footer.box-only{padding-top:24px}
 /* 흰 배경 + 짙은 카드 푸터: 서포트·컨택트·샵 (어바웃·메인·상품 상세는 기본 초록 푸터) */
 footer.ft-white{background:var(--bg-white)}
 .ft-white .ft-title,.ft-white .ft-lead{color:#363636}
-.ft-white .ft-cta:hover{background:#DFD3BC}
+.ft-white .ft-cta:hover{background:var(--cream)}
 .ft-white .ft-box{background:#09221D;-webkit-backdrop-filter:none;backdrop-filter:none!important;box-shadow:none}.ft-white .ft-box::before{display:none}
 footer.box-only .ft-box{margin-top:0}
 
@@ -386,7 +403,9 @@ footer.box-only .ft-box{margin-top:0}
 /* 3D를 못 그릴 때(인터넷 끊김, 오래된 기기)만 보이는 제품 사진 */
 .so-pouch{position:absolute;left:50%;top:50%;height:58%;width:auto;transform:translate(-50%,-50%);opacity:0;transition:opacity .6s}.no3d:not(.is-3d) .so-pouch{opacity:1}
 .so-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(4,16,13,.5),rgba(4,16,13,0) 150px),linear-gradient(0deg,rgba(4,16,13,.45),rgba(4,16,13,0) 240px)}
-.so-info .so-in{padding:190px 0 200px}
+/* 배경 로고: 화면 가로폭 전체, 섹션 맨 아래에 붙임, 투명도 10% */
+.so-info{position:relative;overflow:hidden}.so-wm{position:absolute;left:0;bottom:0;width:100%;height:auto;aspect-ratio:1688.57/497.69;color:#014029;fill:currentColor;opacity:.1;pointer-events:none}
+.so-info .so-in{position:relative;padding:190px 0 200px}
 .so-fill{--c:#363636;--d:rgba(54,54,54,.26);text-align:center}
 .so-fill p{font-size:var(--fs-h3);line-height:1.42;font-weight:800;letter-spacing:-.03em}
 .so-fill span{display:inline-block;color:transparent;background:linear-gradient(var(--c),var(--c)) 0 0/100% 100% no-repeat,var(--d);-webkit-background-clip:text;background-clip:text}
@@ -405,7 +424,7 @@ footer.box-only .ft-box{margin-top:0}
 .so-white .so-in{padding:170px 0 0}.so-white :is(.so-eye,.so-tit,.so-txt){text-align:center}
 .so-join{background:var(--bg-white)}.so-join .so-in{padding-bottom:280px}.so-white .so-eye{color:#363636}
 .so-tit{font-size:var(--fs-h2);line-height:1.35;margin:8px 0 32px;color:#363636!important}.so-txt{font-size:var(--fs-lead);line-height:1.7;font-weight:500;color:#363636}
-.so-tabs{display:flex;width:max-content;max-width:100%;gap:2px;margin:48px auto 20px;padding:5px;border-radius:99px;background:#fff}
+.so-tabs{display:flex;width:max-content;max-width:100%;gap:2px;margin:48px auto 20px;padding:5px;border-radius:99px;background:#ECECEA}
 .so-tabs button{height:42px;padding:0 24px;border:0;border-radius:99px;background:none;white-space:nowrap;font:inherit;font-size:var(--fs-body);font-weight:700;color:#363636;cursor:pointer;transition:background .3s,color .3s}
 .so-tabs button:hover{background:var(--mint)}.so-tabs [aria-selected=true],.so-tabs [aria-selected=true]:hover{background:var(--g);color:#fff}
 .so-pan{padding:44px;border:1px solid var(--border-light);border-radius:20px;background:#fff;scroll-margin-top:200px}.so-on .so-pan:not(.on){display:none}.so-pan+.so-pan{margin-top:16px}.so-on .so-pan{margin-top:0}
@@ -423,37 +442,41 @@ footer.box-only .ft-box{margin-top:0}
 /* 인증 탭: A4 카드 3장, 이름은 이미지 아래 */
 .so-certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}.so-certs li{display:flex;flex-direction:column;align-items:center;text-align:center;color:#363636;font-size:var(--fs-body);line-height:1.5}
 .so-certs .so-a4{width:100%;margin-bottom:16px}.so-certs span:not(.tbd){font-size:var(--fs-small);color:var(--text-gray)}.so-certs .tbd{margin-top:6px}
-.so-steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
-.so-steps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:28px;height:1px;background:#C9CFCB}
-.so-steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:var(--fs-body);color:#363636;text-align:center}
-.so-steps i{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin-bottom:10px;border-radius:50%;background:var(--g);color:#fff;font-size:var(--fs-h4);font-style:normal;font-weight:700}
+/* 입점 단계: 사진 · 번호 · 이름 · 짧은 설명 */
+.so-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
+.so-steps li{display:flex;flex-direction:column;align-items:center;font-size:var(--fs-body);color:#363636;text-align:center}
+.so-steps img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;margin-bottom:24px;background:var(--placeholder-bg)}
+.so-steps b{font-size:var(--fs-lead)}.so-steps span{margin-top:6px;padding:0 6px;text-wrap:balance;font-size:var(--fs-small);line-height:1.6;color:var(--text-gray)}
+.so-steps i{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:14px;border-radius:50%;background:var(--g);color:#fff;font-size:var(--fs-h4);font-style:normal;font-weight:700}
 @media (max-width:1024px){.so-dark li{gap:40px}.so-dark li svg{width:240px}.so-dark li>div{width:auto;flex:1}}
 @media (max-width:768px){
  .so-certs{grid-template-columns:1fr 1fr;gap:24px 12px;margin-top:20px}.so-certs .so-a4{margin-bottom:12px}
  .so-hero{padding:0 20px 40px!important}.so-hero>p{margin-top:6px;font-size:var(--fs-body)}.so-pouch{height:auto;width:58%;top:46%}
  .so-info .so-in{padding:100px 0 110px}
  .so-dark .so-in{padding:90px 0 100px}.so-info .so-big{margin-bottom:36px}.so-dark ol{margin-top:64px}
- .so-dark li,.so-dark li:nth-child(even){flex-direction:column-reverse;align-items:flex-start;gap:28px;min-height:0}.so-dark li+li{margin-top:72px}.so-dark li svg{width:168px}.so-dark li>div{flex:none;width:100%}.so-dark li h3{margin:4px 0 12px}.so-dark li span{line-height:1.6}
+ .so-dark li,.so-dark li:nth-child(even){flex-direction:column-reverse;align-items:flex-start;gap:32px;min-height:0}.so-dark li+li{margin-top:80px}.so-dark li svg{width:min(60%,240px);align-self:center}.so-dark li>div{flex:none;width:100%}.so-dark li h3{margin:4px 0 12px}.so-dark li span{line-height:1.6}
  .so-white .so-in{padding-top:96px}.so-join .so-in{padding-bottom:170px}.so-tit{margin-bottom:18px}.so-txt{font-size:var(--fs-body)}
  .so-tabs{width:100%;gap:0;margin:28px auto 14px;padding:4px}.so-tabs button{flex:1 1 auto;height:38px;padding:0 4px;letter-spacing:-.03em}.so-pan{padding:26px 20px;border-radius:16px}.so-rows li{min-height:68px;padding:12px 0;}.so-rows .in{padding-left:14px}.so-rows strong{font-size:var(--fs-body);flex:none}
  .so-logos{grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}.so-logos li{gap:12px;border-radius:14px}.so-logos img{height:44px}
- .so-steps{grid-template-columns:1fr;gap:28px;margin-top:36px}.so-steps::before{left:22px;right:auto;top:22px;bottom:22px;width:1px;height:auto}
- .so-steps li{flex-direction:row;flex-wrap:wrap;gap:8px 16px;text-align:left}.so-steps i{width:44px;height:44px;margin:0;}
+ .so-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px;margin-top:32px}.so-steps img{border-radius:14px;margin-bottom:16px}.so-steps i{width:36px;height:36px;margin-bottom:10px;font-size:var(--fs-body)}.so-steps b{font-size:var(--fs-body)}.so-steps span{padding:0}
 }
 @media (prefers-reduced-motion:reduce){.so-on .so-fill span{transition:none}}
 
 @media (max-width:768px){.so-fill p{font-size:min(var(--fs-h3),5.2vw)}.so-tabs button{font-size:min(var(--fs-small),3.7vw)}}
-/* 이 페이지의 푸터만: 위쪽 모서리를 둥글리고, 멈춰 있는 앞 섹션을 덮으며 올라온다. --mh는 about.js가 넣는 본문 높이 */
-/* 화면 맨 위까지 덮도록 높이를 화면만큼 잡는다. 끝에서는 위쪽 모서리가 상단 메뉴 밑으로 들어간다 */
-footer{z-index:1;border-radius:48px 48px 0 0;display:flex;flex-direction:column;min-height:100vh;min-height:100lvh}
-.ft-stage{flex:1 0 auto}
-@media (min-width:769px){.ft-bg img{min-height:100%;object-fit:cover}}
-main{position:sticky;top:calc(100vh - var(--mh,99999px));top:min(0px,calc(100svh - var(--mh,99999px)))}
-@media (max-width:768px){footer{border-radius:28px 28px 0 0}}
 /* 첫 화면 글자는 스크롤 등장 효과에 맡기지 않는다: 화면 맨 아래에 붙어 있어서 휴대폰에서 등장 조건에 걸리지 않고 안 보였다 */
 .so-hero>h1,.so-hero>p{animation:so-hero-in 1s cubic-bezier(.22,1,.36,1) both}.so-hero>p{animation-delay:.12s}
 @keyframes so-hero-in{from{opacity:0;transform:translateY(32px);filter:blur(10px)}}
 @media (prefers-reduced-motion:reduce){.so-hero>h1,.so-hero>p{animation:none}}
+
+/* 덮는 푸터(어바웃·메인): 위쪽 모서리를 둥글리고, 멈춰 있는 앞 섹션을 덮으며 올라온다. --mh는 cover-footer.js가 넣는 본문 높이 */
+/* 화면 맨 위까지 덮도록 높이를 화면만큼 잡는다. 끝에서는 위쪽 모서리가 상단 메뉴 밑으로 들어간다 */
+footer{z-index:1;border-radius:48px 48px 0 0;display:flex;flex-direction:column;min-height:100vh;min-height:100lvh}
+footer::before{content:"";flex:1 0 0px}.ft-stage{flex:1 0 auto}   /* 화면 높이에 맞춰 늘어나는 여백을 Contact Us 위아래로 똑같이 나눈다 */
+/* 푸터가 화면을 다 덮으면 위 64px는 상단 메뉴에 가려진다. 보이는 여백이 같아지도록 그 절반만큼 내린다(푸터가 화면보다 길 때는 제외) */
+@media (min-width:1025px) and (min-height:818px),(min-width:769px) and (max-width:1024px) and (min-height:1037px){.ft-intro{top:126px}}
+@media (min-width:769px){.ft-bg img{min-height:100%;object-fit:cover}}
+main{position:sticky;top:calc(100vh - var(--mh,99999px));top:min(0px,calc(100svh - var(--mh,99999px)))}
+@media (max-width:768px){footer{border-radius:28px 28px 0 0}}
 </style>
 </head>
 <body>
@@ -477,6 +500,7 @@ main{position:sticky;top:calc(100vh - var(--mh,99999px));top:min(0px,calc(100svh
         <ul class="dropdown">
           <li><a href="P07-cs.html">고객센터</a></li>
           <li><a href="P07-1-faq.html">자주 하는 질문</a></li>
+          <li><a href="P07-2-notice.html">공지사항</a></li>
         </ul>
       </li>
       <li><a href="P08-contact.html">CONTACT</a></li>
@@ -492,13 +516,15 @@ main{position:sticky;top:calc(100vh - var(--mh,99999px));top:min(0px,calc(100svh
 <div class="drawer-dim" id="drawerDim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="전체 메뉴" inert>
 <div class="drawer-head"><svg class="brand-logo" viewBox="0 0 1713 523" role="img" aria-label="ATWATER RESEARCH"><use href="#atwater-logo"/></svg><button class="drawer-close" id="drawerClose" aria-label="메뉴 닫기"><i data-lucide="x"></i></button></div>
+<div class="dw-acct"><p>로그인이 필요합니다.</p><div class="dw-btns"><a href="#">로그인</a><a href="#">회원가입</a></div></div>
 <nav class="drawer-nav">
-<div><a class="d1" href="P05-brand-story.html">ABOUT</a><ul><li><a href="P05-brand-story.html">브랜드 스토리</a></li><li><a href="P05-brand-story.html#research">리서치</a></li><li><a href="P05-brand-story.html#partners">파트너스</a></li></ul></div>
+<div><button type="button" class="d1" aria-expanded="false" aria-controls="dsubAbout">ABOUT<i data-lucide="chevron-down"></i></button><ul id="dsubAbout" hidden><li><a href="P05-brand-story.html">브랜드 스토리</a></li><li><a href="P05-brand-story.html#research">리서치</a></li><li><a href="P05-brand-story.html#partners">파트너스</a></li></ul></div>
 <div><a class="d1" href="P02-shop.html">SHOP</a></div>
-<div><a class="d1" href="P07-cs.html">SUPPORT</a><ul><li><a href="P07-cs.html">고객센터</a></li><li><a href="P07-1-faq.html">자주 하는 질문</a></li></ul></div>
+<div><button type="button" class="d1" aria-expanded="false" aria-controls="dsubSupport">SUPPORT<i data-lucide="chevron-down"></i></button><ul id="dsubSupport" hidden><li><a href="P07-cs.html">고객센터</a></li><li><a href="P07-1-faq.html">자주 하는 질문</a></li><li><a href="P07-2-notice.html">공지사항</a></li></ul></div>
 <div><a class="d1" href="P08-contact.html">CONTACT</a></div>
 </nav>
-<div class="drawer-foot"><a href="#">로그인 / 마이페이지</a><span>KO / EN</span></div>
+<div class="dw-cs"><h3>고객센터</h3><p class="dw-tel"><a href="tel:02-525-5545">02 525 5545</a></p><p class="dw-hour">운영시간 09:00~18:00</p><div class="dw-grid"><a href="P07-2-notice.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>공지사항</span></a><a href="P07-1-faq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>자주 하는 질문</span></a><a href="P07-cs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg><span>1:1 문의</span></a></div></div>
+<div class="drawer-foot"><span>KO / EN</span></div>
 </aside>
 
 
@@ -508,7 +534,7 @@ main{position:sticky;top:calc(100vh - var(--mh,99999px));top:min(0px,calc(100svh
   <div class="so-bg"><img class="so-pouch" src="assets/pouch-front.webp" alt="앳워터 쉐이크 오곡 미숫가루맛 파우치" width="760" height="1250"></div>
   <h1>ABOUT US</h1><p>앳워터리서치 소개</p>
 </section>
-<section class="so-info"><div class="so-in">
+<section class="so-info"><svg class="so-wm" viewBox="12.55 12.31 1688.57 497.69" aria-hidden="true"><use href="#atwater-logo" width="1713" height="523"/></svg><div class="so-in">
   <h2 class="so-big rv-t">Measured Excellence</h2>
   <div class="so-fill">  <p><span>탄수화물과 단백질은 1g에 4kcal,</span><br><span>지방은 1g에 9kcal입니다.</span><br><span>식품의 열량을 계산하는 이 숫자를</span><br><span>앳워터 계수라고 부릅니다.</span><br><span>우리 이름도 여기에서 왔습니다.</span><br><span>한 포를 설계할 때도</span><br><span>무엇을 얼마나 넣을지 숫자로 정합니다.</span><br><span>좋다는 말보다 숫자를 먼저, 앳워터리서치</span></p></div>
 </div></section>
@@ -545,11 +571,20 @@ main{position:sticky;top:calc(100vh - var(--mh,99999px));top:min(0px,calc(100svh
     <li><img src="assets/partner-coupang.png" alt=""><b>쿠팡</b></li>
     <li><img src="assets/partner-naver.png" alt=""><b>네이버</b></li>
     <li><img src="assets/partner-allright.png" alt=""><b>올라잇짐</b></li>
+    <li><img src="assets/partner-oliveyoung.svg" alt=""><b>올리브영</b></li>
+    <li><img src="assets/partner-musinsa.svg" alt=""><b>무신사</b></li>
+    <li><img src="assets/partner-kakaogift.png" alt=""><b>카카오선물하기</b></li>
+    <li><img src="assets/partner-amazon.svg" alt=""><b>아마존</b></li>
   </ul>
 </div></section>
 <section class="so-white so-join" id="process"><div class="so-in">
-  <p class="so-eye rv-t">Process</p><h2 class="so-tit rv-t">입점까지 4단계</h2>
-  <ol class="so-steps rv-c"><li><i>1</i><b>문의 접수</b></li><li><i>2</i><b>담당자 회신</b></li><li><i>3</i><b>샘플·자료 전달</b></li><li><i>4</i><b>계약·입고</b></li></ol>
+  <h2 class="so-tit rv-t">Process</h2>
+  <ol class="so-steps rv-c">
+    <li><img src="assets/process-1.webp" alt="문의 양식이 열린 노트북" loading="lazy" width="960" height="720"><i>1</i><b>문의 접수</b><span>컨택트 페이지에서 입점·제휴 문의를 남겨 주세요.</span></li>
+    <li><img src="assets/process-2.webp" alt="답장이 도착한 휴대폰" loading="lazy" width="960" height="720"><i>2</i><b>담당자 회신</b><span>담당자가 내용을 확인하고 연락드립니다.</span></li>
+    <li><img src="assets/process-3.webp" alt="상자에 담긴 앳워터 쉐이크 샘플과 자료" loading="lazy" width="960" height="720"><i>3</i><b>샘플·자료 전달</b><span>샘플과 제품 소개 자료를 보내 드립니다.</span></li>
+    <li><img src="assets/process-4.webp" alt="선반에 진열된 앳워터 쉐이크" loading="lazy" width="960" height="720"><i>4</i><b>계약·입고</b><span>조건을 협의해 계약하고 제품을 입고합니다.</span></li>
+  </ol>
 </div></section>
 </div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
@@ -761,6 +796,7 @@ start().catch(e => { console.warn('hero3d', e); fail(); });
   <picture class="ft-bg"><source media="(max-width:768px)" srcset="assets/footer-bag-m.webp"><img src="assets/footer-bag.webp" alt="가방에서 앳워터 쉐이크 파우치를 꺼내는 손" loading="lazy" width="2720" height="1530"></picture>
   <div class="ft-intro">
     <p class="ft-title">Contact Us</p>
+    <p class="ft-lead">제휴 및 입점 문의는 아래 버튼으로 남겨 주세요.</p>
     <a class="ft-cta" href="P08-contact.html">문의하기<span><i data-lucide="arrow-right"></i></span></a>
   </div>
   <div class="ft-stage"></div>
@@ -792,7 +828,10 @@ if(topBtn)topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 const lg=document.getElementById('lang'),lb=document.getElementById('langBtn');if(lg&&lb){lb.onclick=e=>{e.stopPropagation();const o=lg.classList.toggle('open');lb.setAttribute('aria-expanded',o)};lg.querySelectorAll('.lang-box a').forEach(a=>a.onclick=e=>{e.preventDefault();lg.querySelectorAll('.lang-box a').forEach(x=>x.classList.remove('on'));a.classList.add('on');lg.classList.remove('open')});document.addEventListener('click',e=>{if(!lg.contains(e.target))lg.classList.remove('open')})}
 // 사이드 메뉴
 (()=>{const r=document.documentElement,hb=document.getElementById('hamburger'),d=document.getElementById('drawer'),x=document.getElementById('drawerClose');
-const set=o=>{r.classList.toggle('drawer-open',o);hb.setAttribute('aria-expanded',o);d.inert=!o;if(o)setTimeout(()=>x.focus(),60);else hb.focus({preventScroll:true})};
+// 하위 메뉴는 열 때마다 접힌 상태로 시작하고, 상위 메뉴를 누르면 펼쳐진다
+const subs=[...d.querySelectorAll('button.d1')],sub=(b,o)=>{b.setAttribute('aria-expanded',o);document.getElementById(b.getAttribute('aria-controls')).hidden=!o};
+subs.forEach(b=>b.onclick=()=>sub(b,b.getAttribute('aria-expanded')!=='true'));
+const set=o=>{if(o)subs.forEach(b=>sub(b,false));r.classList.toggle('drawer-open',o);hb.setAttribute('aria-expanded',o);d.inert=!o;if(o)setTimeout(()=>x.focus(),60);else hb.focus({preventScroll:true})};
 hb.onclick=()=>set(true);x.onclick=()=>set(false);document.getElementById('drawerDim').onclick=()=>set(false);
 document.addEventListener('keydown',e=>{if(!r.classList.contains('drawer-open'))return;if(e.key==='Escape')set(false);
  if(e.key==='Tab'){const a=[...d.querySelectorAll('a,button')],f=a[0],l=a[a.length-1];if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}});
@@ -836,13 +875,6 @@ if(still||!('IntersectionObserver' in window))fill.classList.add('go');else{cons
 let q=0;const draw=()=>{q=0;if(still)return;const h=innerHeight;
 li.forEach(e=>{const r=e.getBoundingClientRect();e.style.setProperty('--p',Math.max(0,Math.min(1,(h-r.top)/(h+r.height))))})};
 const ask=()=>{q=q||requestAnimationFrame(draw)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw()})();
-
-// 푸터가 본문을 덮는 효과: 본문의 끝이 화면 아래에 닿으면 멈추도록 높이를 알려 준다(탭을 바꾸면 높이도 바뀐다)
-(()=>{const m=document.querySelector('main'),set=()=>m.style.setProperty('--mh',m.offsetHeight+'px');set();
-if('ResizeObserver' in window)new ResizeObserver(set).observe(m);else addEventListener('resize',set);
-// 멈춰 있는 동안에는 섹션 위치가 어긋나므로, 페이지 안 링크를 누를 때 잠깐 풀어 제자리로 가게 한다
-addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(a&&a.hash.length>1&&a.pathname===location.pathname){m.style.position='static';setTimeout(()=>m.style.position='',120)}},true)})();
-
 // 첫 화면 3D가 6초 안에 뜨지 않으면 제품 사진을 보여 준다
 setTimeout(()=>{const s=document.getElementById('story');if(!s.classList.contains('is-3d'))s.classList.add('no3d')},6000);
 // 상단 메뉴: 페이지 맨 위에서만 투명하고, 조금이라도 내려가면 바로 배경색을 둔다(푸터는 메뉴 밑으로 들어간다)
@@ -871,6 +903,12 @@ addEventListener('keydown',e=>{if(busy){if(/^(Arrow|Page|Home|End| )/.test(e.key
 addEventListener('touchstart',e=>{tOn=e.touches.length===1&&!open()&&scrollY<goal()-2;ty=e.touches[0].clientY},{passive:true});
 addEventListener('touchmove',e=>{if(busy&&e.cancelable)e.preventDefault()},{passive:false});
 addEventListener('touchend',e=>{if(tOn&&ty-e.changedTouches[0].clientY>24&&scrollY<goal()-2)go(true);tOn=false},{passive:true})})();
+
+// 푸터가 본문을 덮는 효과: 본문의 끝이 화면 아래에 닿으면 멈추도록 높이를 알려 준다(탭을 바꾸면 높이도 바뀐다)
+(()=>{const m=document.querySelector('main'),set=()=>m.style.setProperty('--mh',m.offsetHeight+'px');set();
+if('ResizeObserver' in window)new ResizeObserver(set).observe(m);else addEventListener('resize',set);
+// 멈춰 있는 동안에는 섹션 위치가 어긋나므로, 페이지 안 링크를 누를 때 잠깐 풀어 제자리로 가게 한다
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(a&&a.hash.length>1&&a.pathname===location.pathname){m.style.position='static';setTimeout(()=>m.style.position='',120)}},true)})();
 </script>
 </body>
 </html>

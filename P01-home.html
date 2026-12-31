@@ -174,13 +174,28 @@ button,input,select,textarea{font-family:inherit}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:0 32px;height:80px;flex-shrink:0;color:var(--green)}
 .drawer-head .brand-logo{width:138px;color:#014029}
 .drawer-close{width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#363636}
-.drawer-nav{padding:16px 32px 32px;flex:1}
+.drawer-nav{padding:8px 32px 0;flex-shrink:0}
 .drawer-nav>div{padding:20px 0;border-bottom:1px solid var(--border-light)}
 .drawer-nav .d1{font-size:var(--fs-h4);font-weight:700;color:#363636;letter-spacing:.02em}
-.drawer-nav ul{list-style:none;margin-top:8px}
+.drawer-nav .d1{display:flex;align-items:center;justify-content:space-between;width:100%;line-height:1.6}.drawer-nav button.d1{padding:0;border:0;background:none;text-align:left;cursor:pointer}.drawer-nav .d1 svg{width:20px;height:20px;transition:transform .3s}.drawer-nav .d1[aria-expanded=true] svg{transform:rotate(180deg)}
+.drawer-nav ul{list-style:none;margin-top:8px;animation:fadeDown .3s}
 .drawer-nav li a{display:block;padding:7px 0;font-size:var(--fs-body);color:var(--text-gray)}
 .drawer-nav li a:hover,.drawer-nav a[aria-current]{color:#363636;font-weight:700}
-.drawer-foot{padding:0 32px 32px;display:flex;justify-content:space-between;font-size:var(--fs-small);font-weight:600}
+.drawer-foot{margin-top:auto;padding:0 32px 32px;display:flex;justify-content:space-between;font-size:var(--fs-small);font-weight:600}
+/* 사이드 메뉴: 로그인 안내(메뉴 위) · 고객센터 안내(메뉴 아래) */
+.dw-acct{padding:8px 32px 0;flex-shrink:0}
+.dw-acct p{margin-bottom:12px;font-size:var(--fs-small);color:var(--text-gray)}
+.dw-btns{display:flex;gap:8px}
+.dw-btns a{flex:1;display:flex;align-items:center;justify-content:center;height:44px;border:1px solid #363636;border-radius:8px;background:#fff;font-size:var(--fs-small);font-weight:600;color:#363636;transition:background .3s,border-color .3s,color .3s}
+.dw-btns a:hover{background:var(--green);border-color:var(--green);color:#fff}
+.dw-cs{padding:26px 32px 36px;flex-shrink:0}
+.dw-cs h3{margin-bottom:10px;font-size:var(--fs-small);font-weight:700}
+.dw-tel{font-size:var(--fs-h4);font-weight:800;line-height:1.3;letter-spacing:-.01em;color:#363636}
+.dw-hour{margin:3px 0 14px;font-size:var(--fs-cap);color:var(--text-gray)}
+.dw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dw-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:1;padding:0 2px;border:1px solid var(--border-light);border-radius:12px;background:#fff;font-size:var(--fs-cap);line-height:1.35;text-align:center;color:var(--text-gray);transition:border-color .3s,color .3s}
+.dw-grid a:hover{border-color:#363636;color:#363636}
+.dw-grid svg{width:20px;height:20px;color:#363636;opacity:.75}
 .drawer-foot span{color:var(--text-gray)}
 /* 페이지 상단 */
 .cs-page{padding:72px 0 140px}
@@ -288,6 +303,7 @@ button,input,select,textarea{font-family:inherit}
 .acc .acc-q:hover .mk{background:var(--green)}
 .acc .acc-a{position:relative;padding:4px 54px 26px 28px;line-height:1.75;color:#505257;animation:fadeDown .35s}
 .acc .acc-a::before{left:8px;top:9px}
+.nt .q{display:flex;flex:1;align-items:baseline;min-width:0}.nt .faq-cat{flex-shrink:0;min-width:44px}.nt-date{flex-shrink:0;margin-left:auto;padding-left:20px;font-size:var(--fs-small);font-weight:400;color:var(--text-gray)}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}}
 /* 등장 효과 */
 .rv-on .rv-t{opacity:0;transform:translateY(32px);filter:blur(10px);transition:opacity .8s,transform 1s cubic-bezier(.22,1,.36,1),filter .9s}
@@ -298,11 +314,11 @@ footer{position:relative;overflow:hidden;isolation:isolate;padding:52px 0 24px;c
 /* 배경 사진: 파우치가 문의 버튼 아래, 정보 카드 위에 보이도록 크기와 위치를 맞춘다. 위쪽은 제목이 읽히게 어둡게 덮는다 */
 .ft-bg{position:absolute;inset:0;z-index:-1}.ft-bg img{position:absolute;top:0;left:50%;width:max(103%,1885px);max-width:none;height:auto;transform:translateX(-51%)}
 .ft-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,12,5,.6) 0,rgba(24,12,5,.42) 240px,rgba(24,12,5,0) 390px)}
-.ft-intro{position:relative;top:100px;z-index:2;text-align:center;padding:0 24px}
+.ft-intro{position:relative;top:94px;z-index:2;text-align:center;padding:0 24px}
 .ft-title{font-size:var(--fs-display);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:#fff}
 .ft-lead{margin-top:8px;font-size:var(--fs-body);line-height:1.5;color:rgba(255,255,255,.85);word-break:keep-all}
-.ft-cta{display:inline-flex;align-items:center;gap:32px;margin-top:18px;padding:5px 5px 5px 24px;border-radius:99px;background:var(--cream);color:#363636;font-weight:700;transition:background .3s}
-.ft-cta:hover{background:#fff}
+.ft-cta{display:inline-flex;align-items:center;gap:32px;margin-top:18px;padding:5px 5px 5px 24px;border-radius:99px;background:var(--bg-white);color:#363636;font-weight:700;transition:background .3s}
+.ft-cta:hover{background:var(--cream)}
 .ft-cta i,.ft-cta svg{width:20px;height:20px}
 .ft-cta span{width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .3s}
 .ft-cta:hover span{transform:translateX(-3px)}
@@ -330,20 +346,21 @@ footer .tbd{background:transparent;color:rgba(255,255,255,.85);border-color:rgba
 @media (max-width:768px){
  .nav .brand-logo{width:101px}.util{gap:18px}
  .cs-page{padding:48px 0 88px}.page-head{margin-bottom:40px}
- .drawer-head{height:60px;padding:0 24px}.drawer-nav{padding:8px 24px 24px}.drawer-foot{padding:0 24px 28px}
+ .drawer-head{height:60px;padding:0 24px}.drawer-nav{padding:4px 24px 0}.drawer-foot{padding:0 24px 28px}.dw-acct{padding:4px 24px 0}.dw-cs{padding:24px 24px 32px}
  .sp-bar{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:24px}
  .pill-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}.pill-tabs::-webkit-scrollbar{display:none}
  .search-box input{flex:1;width:auto;height:44px;font-size:16px}.search-box select{height:44px;font-size:16px}.search-box button{height:44px;padding:0 18px}.search-box button span{display:none}
  .board-top .btn-pill{height:44px}
- .board-top{flex-wrap:wrap;justify-content:flex-end;gap:12px;padding-bottom:14px;margin:0;border-bottom:1px solid #000}.board-top .search-box{flex:1 0 100%;min-width:0}.board-top .search-box select{min-width:0;max-width:42%;text-overflow:ellipsis}.board-top.faq-top{padding-bottom:0;margin-bottom:14px;border-bottom:0}
+ .board-top{flex-wrap:wrap;justify-content:flex-end;gap:12px;padding-bottom:14px;margin:0;border-bottom:1px solid #000}.board-top .search-box{flex:1 0 100%;min-width:0;flex-wrap:wrap}.board-top .search-box select{flex:1 0 100%;min-width:0}.board-top.faq-top{padding-bottom:0;margin-bottom:14px;border-bottom:0}
  .board-th,.row .no{display:none}
  .row{display:flex;flex-wrap:wrap;gap:8px 0;padding:18px 2px;text-align:left}
  .row .c,.row .tt{width:100%;padding:0}.row .m+.m::before{content:"·";margin:0 8px;color:var(--text-gray);font-weight:400}
  .view{padding:20px 18px 22px}
  .form-block{padding:28px 22px}.two{grid-template-columns:1fr}.field>input,.field textarea{font-size:16px}
+ .nt .q{display:block}.nt-date{display:block;margin-top:4px;padding:0}
  .acc{padding:6px 18px}.acc .acc-q{padding:18px 2px;gap:14px;}.mk{width:26px;height:26px}.acc .acc-a{padding:2px 4px 22px 26px;}
  footer{padding-top:48px}
- .ft-stage{height:250px;margin-top:18px}.ft-bg img{top:56px;width:1200px;-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent)}
+ .ft-intro{top:82px}.ft-stage{height:250px;margin-top:18px}.ft-bg img{top:56px;width:1200px;-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 70%,transparent)}
  .ft-box{margin:-56px 12px 0;padding:22px 20px;border-radius:24px}.ft-btns{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){.drawer,.drawer-dim,.ft-cta span{transition:none}}
@@ -365,9 +382,161 @@ footer.box-only{padding-top:24px}
 /* 흰 배경 + 짙은 카드 푸터: 서포트·컨택트·샵 (어바웃·메인·상품 상세는 기본 초록 푸터) */
 footer.ft-white{background:var(--bg-white)}
 .ft-white .ft-title,.ft-white .ft-lead{color:#363636}
-.ft-white .ft-cta:hover{background:#DFD3BC}
+.ft-white .ft-cta:hover{background:var(--cream)}
 .ft-white .ft-box{background:#09221D;-webkit-backdrop-filter:none;backdrop-filter:none!important;box-shadow:none}.ft-white .ft-box::before{display:none}
 footer.box-only .ft-box{margin-top:0}
+
+/* ===== 메인 전용 ===== */
+/* 상단 메뉴: 맨 위에서만 히어로 위에 투명하게 겹치고, 조금이라도 내리면(.solid) 원래 배경색. 밝은 사진 슬라이드에서는 글자를 원래 색으로(.on-light) */
+.nav{position:fixed;left:0;right:0;transition:background .3s}.nav:not(.solid){background:transparent}
+.nav .logo,.gnb>li>a,.lang-btn,.hamburger,.util>a{transition:color .3s}
+.nav:not(.solid):not(.on-light) :is(.logo,.gnb>li>a,.lang-btn,.hamburger,.util>a){color:#fff}
+
+/* 히어로: 화면을 꽉 채우는 사진 3장이 겹쳐 있다가 서서히 바뀐다. 글은 왼쪽 가운데, 그 아래 순번과 이전·멈춤·다음 */
+.hm-hero{position:relative;padding:0;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#0b2823}
+.hm-slide{--ink:#fff;position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.hm-slide.on{opacity:1;visibility:visible}
+.hm-slide.light{--ink:#363636}
+.hm-slide img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos,right center)}
+.hm-slide::after{content:"";position:absolute;inset:0;background:var(--shade,none);pointer-events:none}
+.hm-txt{position:absolute;inset:0;z-index:2;display:flex;align-items:center;padding:80px 40px 0;color:var(--ink);pointer-events:none}
+.hm-in{position:relative;top:-45px;width:100%;max-width:1360px;margin:0 auto}
+.hm-in>*{pointer-events:auto}
+.hm-eye{font-size:var(--fs-cap);font-weight:700;letter-spacing:.14em;opacity:.82;margin-bottom:14px}
+.hm-h{font-size:clamp(28px,3.4vw,44px);font-weight:800;line-height:1.24;letter-spacing:-.025em;color:inherit}
+.hm-sub{max-width:34ch;min-height:3.1em;margin-top:14px;font-size:var(--fs-body);line-height:1.55;opacity:.88}
+.hm-cta{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:8px;height:46px;margin-top:26px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;font-size:var(--fs-small);font-weight:600;color:var(--ink);transition:color .3s}
+.hm-cta svg{width:15px;height:15px}
+.hm-cta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform .42s cubic-bezier(.22,.61,.36,1)}
+@media (hover:hover){.hm-cta:hover{color:var(--green)}.hm-slide.light .hm-cta:hover{color:#fff}.hm-cta:hover::before{transform:scaleX(1)}}
+.hm-ctl{display:flex;align-items:center;gap:16px;margin-top:26px}
+.hm-count{display:flex;align-items:center;gap:3px;font-size:var(--fs-body);font-weight:500;letter-spacing:.01em;line-height:1;font-variant-numeric:tabular-nums;user-select:none}
+.hm-count i{font-style:normal;opacity:.32}.hm-count span{opacity:.38}
+.hm-grp{display:flex;align-items:center;gap:2px}
+.hm-grp button{position:relative;appearance:none;border:0;background:none;padding:4px 3px;line-height:0;color:var(--ink);opacity:.5;cursor:pointer;transition:opacity .2s}
+.hm-grp button::after{content:"";position:absolute;inset:-10px -4px}
+.hm-grp button:hover,.hm-grp button:focus-visible{opacity:1}
+.hm-grp svg{width:13px;height:13px}.hm-play svg{width:11px;height:11px}
+.hm-play .i-play,.hm-play[aria-pressed=true] .i-pause{display:none}.hm-play[aria-pressed=true] .i-play{display:inline}
+/* 세로로 길거나 정사각에 가까운 화면: 글은 왼쪽 위, 제품은 아래쪽 */
+@media (max-aspect-ratio:6/5),(max-width:768px){
+.hm-txt{align-items:flex-start;padding-top:calc(80px + 6vh)}.hm-in{top:0}
+.hm-slide img{object-position:var(--pos,right bottom)}
+}
+@media (max-aspect-ratio:5/8){.hm-slide img{object-position:var(--pos,center bottom)}}
+@media (max-width:768px){
+.hm-txt{padding:calc(60px + 4vh) 20px 0}
+.hm-eye{letter-spacing:.12em;margin-bottom:11px}.hm-sub{max-width:26ch;min-height:4.65em;margin-top:11px}
+.hm-cta{height:44px;margin-top:20px;padding:0 19px}.hm-ctl{gap:13px;margin-top:20px}
+}
+
+/* 섹션 제목 줄: 왼쪽 제목, 오른쪽에 이전·다음 */
+.hm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px}
+/* 제목 옆 버튼은 푸터의 문의하기 버튼(.ft-cta)과 같은 모양 */
+.hm-head .ft-cta{margin-top:0;box-shadow:inset 0 0 0 1px var(--cream)}
+.hm-tools{display:flex;align-items:center;gap:16px}
+.hm-arrows{display:flex;gap:8px}
+.hm-arrows button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border-default);border-radius:50%;background:#fff;color:#363636;cursor:pointer;transition:background .2s,color .2s,border-color .2s,opacity .2s}
+.hm-arrows button:hover:not(:disabled){background:var(--green);border-color:var(--green);color:#fff}
+.hm-arrows button:disabled{opacity:.35;cursor:default}
+.hm-arrows svg{width:18px;height:18px}
+
+/* 카드 슬라이더 공통: 줄(.hm-track)을 옆으로 밀어서 넘긴다. 손가락·마우스로 끌 수 있다 */
+.hm-sl{position:relative}
+.hm-vp{overflow:hidden;touch-action:pan-y}
+.hm-track{display:flex;gap:var(--gap,24px);transition:transform .6s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.hm-track.drag{transition:none}.hm-track.drag a{pointer-events:none}
+.hm-track>*{flex:0 0 auto;min-width:0}
+.hm-vp img{-webkit-user-drag:none;user-select:none}
+
+/* 이벤트 배너: 넓은 카드가 한 장씩 넘어가고 다음 카드가 오른쪽에 조금 보인다 */
+/* 이벤트 섹션의 위아래 여백은 기본(100px)의 25% */
+.hm-event{padding:25px 0}
+.hm-event .hm-track{align-items:flex-start}
+.hm-event .hm-track>*{flex-basis:82%}
+.hm-ban{position:relative;display:block;overflow:hidden;border-radius:var(--radius-md);background:var(--green);color:#fff}
+.hm-ban img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+.hm-ban::after{content:"";position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(rgba(0,0,0,.52),rgba(0,0,0,0));pointer-events:none;z-index:1}
+.hm-ban-c{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:46px 50px;text-align:left}
+/* 밝은 사진 위에서도 글자가 읽히도록 옅은 그림자 */
+.hm-ban-k,.hm-ban-t,.hm-ban-s{text-shadow:0 1px 16px rgba(0,0,0,.45)}
+.hm-ban-k{font-size:var(--fs-cap);font-weight:800;letter-spacing:.16em;color:rgba(255,255,255,.84)}
+.hm-ban-t{font-size:var(--fs-title);font-weight:800;line-height:1.15;letter-spacing:-.025em}
+.hm-ban-s{font-size:var(--fs-lead);line-height:1.5;color:rgba(255,255,255,.86)}
+/* 배너 버튼은 푸터의 문의하기 버튼(.ft-cta)과 같은 모양. 배너 어디에 올려도 반응한다 */
+.hm-ban-b{margin-top:auto}
+@media (hover:hover){.hm-ban:hover .hm-ban-b{background:var(--cream)}.hm-ban:hover .hm-ban-b span{transform:translateX(-3px)}}
+.hm-side{position:absolute;top:calc(50% - 12.5px);z-index:3;display:flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;border:1px solid #363636;border-radius:50%;background:#fff;color:#363636;box-shadow:0 3px 14px rgba(0,0,0,.18);transform:translateY(-50%);opacity:0;pointer-events:none;cursor:pointer;transition:opacity .2s,background .16s,color .16s}
+.hm-side.prev{left:-28px}.hm-side.next{right:-28px}
+.hm-side svg{width:18px;height:18px}
+.hm-sl:hover .hm-side,.hm-sl:focus-within .hm-side{opacity:1;pointer-events:auto}
+.hm-side:hover{background:var(--green);border-color:var(--green);color:#fff}
+@media (hover:none){.hm-side{opacity:1;pointer-events:auto}}
+.hm-dots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:22px}
+.hm-dots button{position:relative;appearance:none;width:32px;height:3px;padding:0;border:0;background:#DADADA;cursor:pointer;transition:width .24s cubic-bezier(.4,0,.2,1),background .18s}
+.hm-dots button::after{content:"";position:absolute;inset:-12px 0}
+.hm-dots button[aria-current=true]{width:58px;background:#363636}
+@media (min-width:769px) and (max-width:1240px){.hm-side.prev{left:-12px}.hm-side.next{right:-12px}}
+
+/* 상품: 샵의 상품 카드를 한 줄에 3개. 모바일에서만 2.1개가 보이는 옆으로 미는 줄 */
+.hm-shop-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+
+/* 리뷰: 한 줄에 카드 4장, 저절로 한 장씩 넘어가며 끝없이 돈다 */
+/* 마지막 섹션: 푸터가 덮으며 올라오므로 아래 여백을 넉넉히 */
+.hm-review{--gap:20px;padding-bottom:200px}
+.hm-review .hm-track{align-items:stretch}
+.hm-review .hm-track>*{flex-basis:calc((100% - 3*var(--gap))/4)}
+.hm-rv{display:flex;flex-direction:column;height:auto;overflow:hidden;border:1px solid var(--border-light);border-radius:var(--radius-md);background:#fff}
+.hm-rv>img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--placeholder-bg)}
+.hm-rv-b{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.hm-stars{display:flex;gap:2px;color:var(--green)}
+.hm-stars svg{width:16px;height:16px;fill:currentColor}.hm-stars svg.off{fill:none;color:var(--border-default)}
+.hm-rv h3{margin-top:14px;font-size:var(--fs-body);font-weight:700;line-height:1.5;color:#363636}
+.hm-rv p{margin-top:8px;font-size:var(--fs-small);line-height:1.65;color:var(--text-gray)}
+.hm-rv footer,.hm-rv .who{margin-top:auto;padding-top:20px;font-size:var(--fs-cap);color:var(--text-light)}
+.hm-rv .who b{font-weight:600;color:#363636}
+
+@media (max-width:1024px){
+.hm-review .hm-track>*{flex-basis:calc((100% - 2*var(--gap))/3)}
+}
+@media (max-width:768px){
+.hm-head{justify-content:center;margin-bottom:20px;text-align:center}
+.hm-tools{display:none}
+/* 배너: 세로로 긴 카드, 글은 아래 가운데, 양옆 카드가 조금 보인다 */
+.hm-event{padding:16px 0}.hm-review{padding-bottom:128px}
+.hm-event .hm-vp,.hm-review .hm-vp{margin:0 -24px}
+.hm-event .hm-track{--gap:10px;padding:0 26px}
+.hm-event .hm-track>*{flex-basis:100%}
+.hm-ban img{aspect-ratio:5/6}
+.hm-ban::after{top:auto;bottom:0;height:66%;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.78) 26%,rgba(0,0,0,.44) 58%,rgba(0,0,0,0) 100%)}
+.hm-ban-c{top:auto;align-items:center;gap:8px;padding:0 18px 26px;text-align:center}
+.hm-ban-s{font-size:var(--fs-small)}
+.hm-ban-b{margin-top:8px}
+.hm-side{display:none}
+.hm-dots{gap:9px;margin-top:16px}
+.hm-dots button{width:7px;height:7px;border-radius:999px;opacity:.3;background:#999}
+.hm-dots button[aria-current=true]{width:26px;opacity:1;background:#363636}
+.hm-review .hm-track{--gap:12px;padding:0 24px}
+.hm-shop .container{display:flex;flex-direction:column}.hm-shop .hm-head{display:contents}
+.hm-shop h2{margin-bottom:20px;text-align:center}
+.hm-shop-list{order:1;display:flex;gap:12px;margin:0 -24px;padding:0 24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hm-shop-list::-webkit-scrollbar{display:none}
+.hm-shop-list>*{flex:0 0 calc(100%/2.1);min-width:0;scroll-snap-align:start}
+.hm-shop .ft-cta{order:2;align-self:center;margin-top:28px}
+.hm-review .hm-track>*{flex-basis:78%}
+.hm-rv-b{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){.hm-slide,.hm-track,.hm-cta::before,.hm-dots button{transition:none}}
+#hmS1{--pos:30% center;--shade:linear-gradient(90deg,rgba(38,24,8,.78) 0%,rgba(38,24,8,.5) 34%,rgba(38,24,8,.1) 62%,rgba(38,24,8,0)),linear-gradient(180deg,rgba(38,24,8,.5),rgba(38,24,8,0) 24%)}@media (max-aspect-ratio:6/5),(max-width:768px){#hmS1{--pos:center;--shade:linear-gradient(180deg,rgba(38,24,8,.86) 0%,rgba(38,24,8,.6) 40%,rgba(38,24,8,0) 72%)}}#hmS2{--pos:center;--shade:linear-gradient(90deg,rgba(9,34,29,.84) 0%,rgba(9,34,29,.6) 36%,rgba(9,34,29,.14) 68%,rgba(9,34,29,0)),linear-gradient(180deg,rgba(9,34,29,.5),rgba(9,34,29,0) 26%)}@media (max-aspect-ratio:6/5),(max-width:768px){#hmS2{--pos:center;--shade:linear-gradient(180deg,rgba(9,34,29,.88) 0%,rgba(9,34,29,.62) 40%,rgba(9,34,29,0) 72%)}}
+/* 덮는 푸터(어바웃·메인): 위쪽 모서리를 둥글리고, 멈춰 있는 앞 섹션을 덮으며 올라온다. --mh는 cover-footer.js가 넣는 본문 높이 */
+/* 화면 맨 위까지 덮도록 높이를 화면만큼 잡는다. 끝에서는 위쪽 모서리가 상단 메뉴 밑으로 들어간다 */
+footer{z-index:1;border-radius:48px 48px 0 0;display:flex;flex-direction:column;min-height:100vh;min-height:100lvh}
+footer::before{content:"";flex:1 0 0px}.ft-stage{flex:1 0 auto}   /* 화면 높이에 맞춰 늘어나는 여백을 Contact Us 위아래로 똑같이 나눈다 */
+/* 푸터가 화면을 다 덮으면 위 64px는 상단 메뉴에 가려진다. 보이는 여백이 같아지도록 그 절반만큼 내린다(푸터가 화면보다 길 때는 제외) */
+@media (min-width:1025px) and (min-height:818px),(min-width:769px) and (max-width:1024px) and (min-height:1037px){.ft-intro{top:126px}}
+@media (min-width:769px){.ft-bg img{min-height:100%;object-fit:cover}}
+main{position:sticky;top:calc(100vh - var(--mh,99999px));top:min(0px,calc(100svh - var(--mh,99999px)))}
+@media (max-width:768px){footer{border-radius:28px 28px 0 0}}
 </style>
 </head>
 <body>
@@ -391,6 +560,7 @@ footer.box-only .ft-box{margin-top:0}
         <ul class="dropdown">
           <li><a href="P07-cs.html">고객센터</a></li>
           <li><a href="P07-1-faq.html">자주 하는 질문</a></li>
+          <li><a href="P07-2-notice.html">공지사항</a></li>
         </ul>
       </li>
       <li><a href="P08-contact.html">CONTACT</a></li>
@@ -406,132 +576,90 @@ footer.box-only .ft-box{margin-top:0}
 <div class="drawer-dim" id="drawerDim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="전체 메뉴" inert>
 <div class="drawer-head"><svg class="brand-logo" viewBox="0 0 1713 523" role="img" aria-label="ATWATER RESEARCH"><use href="#atwater-logo"/></svg><button class="drawer-close" id="drawerClose" aria-label="메뉴 닫기"><i data-lucide="x"></i></button></div>
+<div class="dw-acct"><p>로그인이 필요합니다.</p><div class="dw-btns"><a href="#">로그인</a><a href="#">회원가입</a></div></div>
 <nav class="drawer-nav">
-<div><a class="d1" href="P05-brand-story.html">ABOUT</a><ul><li><a href="P05-brand-story.html">브랜드 스토리</a></li><li><a href="P05-brand-story.html#research">리서치</a></li><li><a href="P05-brand-story.html#partners">파트너스</a></li></ul></div>
+<div><button type="button" class="d1" aria-expanded="false" aria-controls="dsubAbout">ABOUT<i data-lucide="chevron-down"></i></button><ul id="dsubAbout" hidden><li><a href="P05-brand-story.html">브랜드 스토리</a></li><li><a href="P05-brand-story.html#research">리서치</a></li><li><a href="P05-brand-story.html#partners">파트너스</a></li></ul></div>
 <div><a class="d1" href="P02-shop.html">SHOP</a></div>
-<div><a class="d1" href="P07-cs.html">SUPPORT</a><ul><li><a href="P07-cs.html">고객센터</a></li><li><a href="P07-1-faq.html">자주 하는 질문</a></li></ul></div>
+<div><button type="button" class="d1" aria-expanded="false" aria-controls="dsubSupport">SUPPORT<i data-lucide="chevron-down"></i></button><ul id="dsubSupport" hidden><li><a href="P07-cs.html">고객센터</a></li><li><a href="P07-1-faq.html">자주 하는 질문</a></li><li><a href="P07-2-notice.html">공지사항</a></li></ul></div>
 <div><a class="d1" href="P08-contact.html">CONTACT</a></div>
 </nav>
-<div class="drawer-foot"><a href="#">로그인 / 마이페이지</a><span>KO / EN</span></div>
+<div class="dw-cs"><h3>고객센터</h3><p class="dw-tel"><a href="tel:02-525-5545">02 525 5545</a></p><p class="dw-hour">운영시간 09:00~18:00</p><div class="dw-grid"><a href="P07-2-notice.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>공지사항</span></a><a href="P07-1-faq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>자주 하는 질문</span></a><a href="P07-cs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg><span>1:1 문의</span></a></div></div>
+<div class="drawer-foot"><span>KO / EN</span></div>
 </aside>
 
 
 <main>
 
-<section class="hero-slider" aria-label="메인 슬라이드">
-  <div class="slide active"><div class="img-placeholder" style="aspect-ratio:auto;"><i data-lucide="image"></i><span>배경: 파우치 앞면 클로즈업 1920×1080</span></div>
-<div class="slide-content"><h1 class="slide-title">170kcal에 단백질 27g</h1><p class="slide-sub">식사량이 줄어든 날, 한 포로 채우도록 설계했습니다</p></div></div>
-  <div class="slide"><div class="img-placeholder" style="aspect-ratio:auto;"><i data-lucide="image"></i><span>배경: 뒷면 수치 영역 1920×1080</span></div>
-<div class="slide-content"><p class="slide-title">식이섬유 10g, 당류 1g 미만</p><p class="slide-sub">비타민·무기질 13종까지 한 포에 담았습니다</p></div></div>
-  <div class="slide"><div class="img-placeholder" style="aspect-ratio:auto;"><i data-lucide="image"></i><span>배경: 쉐이크를 흔드는 손 1920×1080</span></div>
-<div class="slide-content"><p class="slide-title">대두·우유·밀 없이 만든 단백질</p><p class="slide-sub">당알코올·수크랄로스·카페인을 쓰지 않았습니다</p><a href="P03-product.html" class="btn btn-primary">앳워터 쉐이크 보기 <i data-lucide="arrow-right"></i></a><p class="microcopy">7포 구성부터 · 1포 4,500원</p></div></div>
-  <button class="slider-prev" aria-label="이전"><i data-lucide="chevron-left"></i></button>
-  <button class="slider-next" aria-label="다음"><i data-lucide="chevron-right"></i></button>
-  <div class="slider-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
+<section class="hm-hero" aria-roledescription="carousel" aria-label="메인 슬라이드">
+<div class="hm-slide on" id="hmS1" role="group" aria-roledescription="slide" aria-label="1 / 3">
+<picture><source media="(max-aspect-ratio:5/8)" srcset="assets/home-hero-1-m.webp"><source media="(max-aspect-ratio:6/5)" srcset="assets/home-hero-1-s.webp"><img src="assets/home-hero-1.webp" alt="곡물 가루 위에 놓인 앳워터 쉐이크 파우치"></picture>
+<div class="hm-txt"><div class="hm-in"><p class="hm-eye">PLANT-BASED PROTEIN SHAKE</p><h1 class="hm-h">170kcal에<br>단백질 27g</h1><p class="hm-sub">식사량이 줄어든 날, 한 포로 채우도록 설계했습니다.</p>
+<a class="hm-cta" href="P03-product.html">앳워터 쉐이크 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+<div class="hm-ctl"><div class="hm-count" aria-hidden="true"><b>1</b><i>/</i><span>3</span></div><div class="hm-grp"><button type="button" class="hm-prev" data-go="-1" aria-label="이전 슬라이드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="hm-play" aria-pressed="false" aria-label="자동 전환 멈춤"><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.4" width="2.7" height="9.2" rx=".7"/><rect x="7.3" y="1.4" width="2.7" height="9.2" rx=".7"/></svg><svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.6v8.8a.5.5 0 0 0 .77.42l6.6-4.4a.5.5 0 0 0 0-.84l-6.6-4.4A.5.5 0 0 0 3 1.6z"/></svg></button><button type="button" class="hm-next" data-go="1" aria-label="다음 슬라이드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+</div></div></div><div class="hm-slide" id="hmS2" role="group" aria-roledescription="slide" aria-label="2 / 3">
+<picture><source media="(max-aspect-ratio:5/8)" srcset="assets/home-hero-2-m.webp"><source media="(max-aspect-ratio:6/5)" srcset="assets/home-hero-2-s.webp"><img src="assets/home-hero-2.webp" alt="나란히 놓인 앳워터 쉐이크 파우치" loading="lazy"></picture>
+<div class="hm-txt"><div class="hm-in"><p class="hm-eye">NUTRITION DESIGN</p><p class="hm-h">식이섬유 10g,<br>당류 1g 미만</p><p class="hm-sub">비타민·무기질 13종까지 한 포 55g에 담았습니다.</p>
+<a class="hm-cta" href="P05-brand-story.html#research">원료와 함량 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+<div class="hm-ctl"><div class="hm-count" aria-hidden="true"><b>2</b><i>/</i><span>3</span></div><div class="hm-grp"><button type="button" class="hm-prev" data-go="-1" aria-label="이전 슬라이드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="hm-play" aria-pressed="false" aria-label="자동 전환 멈춤"><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.4" width="2.7" height="9.2" rx=".7"/><rect x="7.3" y="1.4" width="2.7" height="9.2" rx=".7"/></svg><svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.6v8.8a.5.5 0 0 0 .77.42l6.6-4.4a.5.5 0 0 0 0-.84l-6.6-4.4A.5.5 0 0 0 3 1.6z"/></svg></button><button type="button" class="hm-next" data-go="1" aria-label="다음 슬라이드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+</div></div></div><div class="hm-slide light" id="hmS3" role="group" aria-roledescription="slide" aria-label="3 / 3">
+<picture><source media="(max-aspect-ratio:5/8)" srcset="assets/home-hero-3-m.webp"><source media="(max-aspect-ratio:6/5)" srcset="assets/home-hero-3-s.webp"><img src="assets/home-hero-3.webp" alt="앳워터 쉐이크 상자와 파우치" loading="lazy"></picture>
+<div class="hm-txt"><div class="hm-in"><p class="hm-eye">7 · 28 · 70 POUCHES</p><p class="hm-h">하루 한 포,<br>흔들어서 15초</p><p class="hm-sub">물을 붓고 흔들면 됩니다. 7포 구성부터 고를 수 있습니다.</p>
+<a class="hm-cta" href="P02-shop.html">샵 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+<div class="hm-ctl"><div class="hm-count" aria-hidden="true"><b>3</b><i>/</i><span>3</span></div><div class="hm-grp"><button type="button" class="hm-prev" data-go="-1" aria-label="이전 슬라이드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="hm-play" aria-pressed="false" aria-label="자동 전환 멈춤"><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.4" width="2.7" height="9.2" rx=".7"/><rect x="7.3" y="1.4" width="2.7" height="9.2" rx=".7"/></svg><svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.6v8.8a.5.5 0 0 0 .77.42l6.6-4.4a.5.5 0 0 0 0-.84l-6.6-4.4A.5.5 0 0 0 3 1.6z"/></svg></button><button type="button" class="hm-next" data-go="1" aria-label="다음 슬라이드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+</div></div></div>
 </section>
 
-<section class="bg-white">
+<section class="bg-white hm-shop" aria-label="상품">
   <div class="container">
-    <div class="section-head"><h2>한 포 55g의 설계값</h2></div>
-    <div class="grid g4">
-      <div class="card" style="text-align:center"><p class="label">단백질</p><p class="num">27g</p><p class="microcopy">1일 기준치 49%</p></div>
-      <div class="card" style="text-align:center"><p class="label">식이섬유</p><p class="num">10g</p><p class="microcopy">1일 기준치 40%</p></div>
-      <div class="card" style="text-align:center"><p class="label">당류</p><p class="num">1g 미만</p><p class="microcopy">저당</p></div>
-      <div class="card" style="text-align:center"><p class="label">열량</p><p class="num">170kcal</p><p class="microcopy">1포 55g</p></div>
-    </div>
-    <p class="microcopy" style="text-align:center;margin-top:24px">1포 55g 기준 · 시험성적서로 확정 예정 <span class="tbd">[확인 필요: 최종 수치]</span></p>
+    <div class="hm-head"><h2>SHOP</h2><a class="ft-cta" href="P02-shop.html">전체 보기<span><i data-lucide="arrow-right"></i></span></a></div>
+    <div class="hm-shop-list"><article class="shop-card">
+<div class="pic"><a href="P03-product.html?opt=7" tabindex="-1" aria-hidden="true"><img src="assets/shop-box-pouch.webp" alt="" width="1000" height="1000"></a><button type="button" class="like" aria-pressed="false" aria-label="앳워터 쉐이크 7개입 찜하기"><i data-lucide="heart"></i></button></div>
+<a class="info" href="P03-product.html?opt=7"><h3>앳워터 쉐이크 7개입<br>오곡 미숫가루맛 55g&nbsp;×&nbsp;7포</h3>
+<p class="price"><span>31,500원</span><small>1포 4,500원</small></p></a></article><article class="shop-card">
+<div class="pic"><a href="P03-product.html?opt=28" tabindex="-1" aria-hidden="true"><img src="assets/shop-box-pouch.webp" alt="" width="1000" height="1000"></a><button type="button" class="like" aria-pressed="false" aria-label="앳워터 쉐이크 28개입 찜하기"><i data-lucide="heart"></i></button></div>
+<a class="info" href="P03-product.html?opt=28"><h3>앳워터 쉐이크 28개입<br>오곡 미숫가루맛 55g&nbsp;×&nbsp;28포</h3>
+<p class="was"><s>126,000원</s></p><p class="price"><b class="off">20%</b><span>100,800원</span><small>1포 3,600원</small></p></a></article><article class="shop-card">
+<div class="pic"><a href="P03-product.html?opt=70" tabindex="-1" aria-hidden="true"><img src="assets/shop-box-pouch.webp" alt="" width="1000" height="1000"></a><button type="button" class="like" aria-pressed="false" aria-label="앳워터 쉐이크 70개입 찜하기"><i data-lucide="heart"></i></button></div>
+<a class="info" href="P03-product.html?opt=70"><h3>앳워터 쉐이크 70개입<br>오곡 미숫가루맛 55g&nbsp;×&nbsp;70포</h3>
+<p class="was"><s>315,000원</s></p><p class="price"><b class="off">30%</b><span>220,500원</span><small>1포 3,150원</small></p></a></article></div>
   </div>
 </section>
 
-<section class="bg-light">
-  <div class="container grid g2" style="align-items:center;gap:64px">
-    <div class="img-placeholder" style="aspect-ratio:4/5;"><i data-lucide="image"></i><span>차별점 이미지 4:5 — 원료·수치 연출 컷</span></div>
-    <div>
-      
-      <h2>숫자와 근거가<br>곧 디자인입니다</h2>
-      <div style="margin-top:40px;display:flex;flex-direction:column;gap:28px">
-        <div style="display:flex;gap:20px"><span class="num" style="font-size:var(--fs-h3)">01</span><div><h3>논문으로 설계합니다</h3><p class="section-desc" style="font-size:var(--fs-body);margin-top:6px">원료·함량·참고 논문을 모두 공개합니다</p></div></div>
-        <div style="display:flex;gap:20px"><span class="num" style="font-size:var(--fs-h3)">02</span><div><h3>한 포의 영양 밀도</h3><p class="section-desc" style="font-size:var(--fs-body);margin-top:6px">170kcal 안에 단백질 27g, 식이섬유 10g, 아미노산 3종, 유산균, 생강, 비타민·무기질 13종</p></div></div>
-        <div style="display:flex;gap:20px"><span class="num" style="font-size:var(--fs-h3)">03</span><div><h3>넣지 않은 것까지 공개</h3><p class="section-desc" style="font-size:var(--fs-body);margin-top:6px">대두·우유·밀, 당알코올, 수크랄로스·아세설팜칼륨, 착색료, 카페인 無</p></div></div>
-      </div>
-      <a href="P05-brand-story.html#research" class="btn btn-secondary" style="margin-top:40px">설계 원리 자세히 보기</a>
-    </div>
-  </div>
-</section>
-
-<section class="bg-white">
+<section class="bg-white hm-event" aria-label="이벤트 배너">
   <div class="container">
-    <div class="section-head"><h2>먹는 양이 줄면,<br>챙길 것은 늘어납니다</h2>
-    <p class="section-desc">식사량이 줄어든 분께 부족해지기 쉬운 다섯 가지를 한 포에 맞췄습니다</p></div>
-    <div class="grid g5 swipe-m"><div class="card"><div class="icon-box"><i data-lucide="dumbbell"></i></div>
-<p class="label">단백질</p><p style="font-size:var(--fs-h4);font-weight:800;color:#363636;margin:6px 0 12px">식물성 단백질 27g</p>
-<p style="font-size:var(--fs-small);color:var(--text-gray)">「단백질은 근육, 결합조직 등 신체조직의 구성성분」</p></div><div class="card"><div class="icon-box"><i data-lucide="wheat"></i></div>
-<p class="label">식이섬유</p><p style="font-size:var(--fs-h4);font-weight:800;color:#363636;margin:6px 0 12px">식이섬유 10g, 3종</p>
-<p style="font-size:var(--fs-small);color:var(--text-gray)">「식이섬유 고 함유 · 포자형 유산균 함유」</p></div><div class="card"><div class="icon-box"><i data-lucide="leaf"></i></div>
-<p class="label">생강</p><p style="font-size:var(--fs-h4);font-weight:800;color:#363636;margin:6px 0 12px">생강 500mg</p>
-<p style="font-size:var(--fs-small);color:var(--text-gray)">「생강이 더한 따뜻한 풍미」</p></div><div class="card"><div class="icon-box"><i data-lucide="sparkles"></i></div>
-<p class="label">비오틴·엽산</p><p style="font-size:var(--fs-h4);font-weight:800;color:#363636;margin:6px 0 12px">비오틴 100μg</p>
-<p style="font-size:var(--fs-small);color:var(--text-gray)">「지방, 탄수화물, 단백질 대사와 에너지 생성에 필요」</p></div><div class="card"><div class="icon-box"><i data-lucide="pill"></i></div>
-<p class="label">비타민·무기질</p><p style="font-size:var(--fs-h4);font-weight:800;color:#363636;margin:6px 0 12px">13종</p>
-<p style="font-size:var(--fs-small);color:var(--text-gray)">「마그네슘: 에너지 이용에 필요」</p></div></div>
-    <p class="reg">사용 가능 문구만 사용 · 증상/부작용 단어 금지 [규제]</p>
-    <div style="text-align:center;margin-top:40px"><a href="P05-brand-story.html#ingredients" class="btn btn-secondary">원료와 함량 전체 보기</a></div>
-  </div>
-</section>
-
-<section class="bg-light">
-  <div class="container grid g2" style="align-items:center;gap:64px">
-    <div>
-      
-      <h2>참고 논문 108편,<br>원료마다 공개합니다</h2>
-      <p class="section-desc">어떤 논문을 보고 이 함량을 정했는지, 리서치에서 원료별로 확인하실 수 있습니다.</p>
-      <p style="margin-top:12px"><span class="tbd">[확인 필요: 108편 = 패키지 가안 수치, 확정 여부]</span></p>
-      <a href="P05-brand-story.html#papers" class="btn btn-secondary" style="margin-top:32px">논문 라이브러리 보기</a>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <div class="card" style="padding:24px"><span class="chip" style="height:28px;font-size:var(--fs-cap)">단백질</span><p style="font-weight:700;margin-top:12px;color:#363636">논문 제목 <span class="tbd">[확인 필요: 대표 논문 1]</span></p><p class="microcopy" style="margin-top:4px">저자 · 저널 · 연도</p></div><div class="card" style="padding:24px"><span class="chip" style="height:28px;font-size:var(--fs-cap)">식이섬유</span><p style="font-weight:700;margin-top:12px;color:#363636">논문 제목 <span class="tbd">[확인 필요: 대표 논문 2]</span></p><p class="microcopy" style="margin-top:4px">저자 · 저널 · 연도</p></div><div class="card" style="padding:24px"><span class="chip" style="height:28px;font-size:var(--fs-cap)">생강</span><p style="font-weight:700;margin-top:12px;color:#363636">논문 제목 <span class="tbd">[확인 필요: 대표 논문 3]</span></p><p class="microcopy" style="margin-top:4px">저자 · 저널 · 연도</p></div>
+    <div class="hm-head"><h2>EVENT</h2></div>
+    <div class="hm-sl" data-loop data-auto="5000">
+      <button type="button" class="hm-side prev" data-prev aria-label="이전 배너"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="hm-vp"><div class="hm-track"><a class="hm-ban" href="P03-product.html?opt=7"><picture><source media="(max-width:768px)" srcset="assets/home-event-1-m.webp"><img src="assets/home-event-1.webp" alt="가방에서 앳워터 쉐이크 파우치를 꺼내는 손" loading="lazy" width="1600" height="800"></picture>
+<div class="hm-ban-c"><span class="hm-ban-k">STARTER</span><strong class="hm-ban-t">7포로 먼저<br>시작해 보세요</strong><span class="hm-ban-s">1주분 · 1포 4,500원</span><span class="hm-ban-b ft-cta">MORE<span><i data-lucide="arrow-right"></i></span></span></div></a><a class="hm-ban" href="P03-product.html?opt=28"><picture><source media="(max-width:768px)" srcset="assets/home-event-2-m.webp"><img src="assets/home-event-2.webp" alt="선반에서 앳워터 쉐이크 파우치를 꺼내는 손" loading="lazy" width="1600" height="800"></picture>
+<div class="hm-ban-c"><span class="hm-ban-k">20% OFF</span><strong class="hm-ban-t">28포 구성<br>20% 할인</strong><span class="hm-ban-s">4주분 · 1포 3,600원</span><span class="hm-ban-b ft-cta">MORE<span><i data-lucide="arrow-right"></i></span></span></div></a><a class="hm-ban" href="P03-product.html?opt=70"><picture><source media="(max-width:768px)" srcset="assets/home-event-3-m.gif"><img src="assets/home-event-3.gif" alt="파우치에서 쉐이커로 따르는 앳워터 쉐이크(움직이는 그림)" loading="lazy" width="1600" height="800"></picture>
+<div class="hm-ban-c"><span class="hm-ban-k">30% OFF</span><strong class="hm-ban-t">70포 구성<br>30% 할인</strong><span class="hm-ban-s">10주분 · 1포 3,150원</span><span class="hm-ban-b ft-cta">MORE<span><i data-lucide="arrow-right"></i></span></span></div></a></div></div>
+      <button type="button" class="hm-side next" data-next aria-label="다음 배너"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="hm-dots"></div>
     </div>
   </div>
 </section>
 
-<section class="bg-white">
-  <div class="container grid" style="grid-template-columns:2fr 1fr;gap:64px;align-items:start">
-    <div>
-      
-      <h2>넣지 않은 것</h2>
-      <p class="section-desc">원료에 쓰지 않은 것을 먼저 확인하세요.</p>
-      <div class="chips" style="margin-top:32px"><span class="chip dark">대두</span><span class="chip dark">우유·유당</span><span class="chip dark">밀</span><span class="chip dark">글루텐</span><span class="chip dark">카페인</span><span class="chip dark">당알코올(에리스리톨·말티톨)</span><span class="chip dark">수크랄로스·아세설팜칼륨·아스파탐</span><span class="chip dark">착색료</span><span class="chip dark">식물성크림·경화유지</span><span class="chip dark">난류·땅콩·견과류</span></div>
-      <p class="reg">'확인 중' 항목(설탕·향료·유화제·증점제·이산화규소·동물성 원료)은 확정 전 미노출</p>
-    </div>
-    <div class="grid" style="gap:16px">
-      <div class="card" style="display:flex;gap:16px;align-items:center"><div class="icon-box" style="margin:0"><i data-lucide="shield-check"></i></div><div><h3>HACCP</h3><p class="microcopy" style="margin:0">인증</p></div></div>
-      <div class="card" style="display:flex;gap:16px;align-items:center"><div class="icon-box" style="margin:0"><i data-lucide="sprout"></i></div><div><h3>비건</h3><p class="microcopy" style="margin:0">비건 인증</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="bg-light">
+<section class="bg-white hm-review" aria-label="리뷰">
   <div class="container">
-    <div class="section-head"><h2>흔들고 마시는 데 15초</h2></div>
-    <div class="steps">
-      <div><div class="step-num">1</div><p class="step-tag">열기</p><h3>캡을 엽니다</h3></div>
-      <div><div class="step-num">2</div><p class="step-tag">물 붓기</p><h3>물을 선까지</h3><p class="microcopy">진하게 200ml · 보통 250ml · 연하게 300ml</p></div>
-      <div><div class="step-num">3</div><p class="step-tag">흔들기</p><h3>15초 흔듭니다</h3></div>
-      <div><div class="step-num">4</div><p class="step-tag">마시기</p><h3>하루 1포</h3></div>
-    </div>
-  </div>
-</section>
-
-<section class="bg-dark">
-  <div class="container grid g2" style="align-items:center;gap:64px">
-    <div>
-      
-      <h2>7포로 먼저 시작해 보세요</h2>
-      <p class="section-desc">28포 1포 3,600원 · 70포 1포 3,150원까지</p>
-      <a href="P03-product.html" class="btn btn-primary" style="margin-top:32px">앳워터 쉐이크 구매하기</a>
-      <p class="microcopy"><span class="tbd">[확인 필요: 배송비·무료배송 기준]</span></p>
-    </div>
-    <div class="img-placeholder" style="aspect-ratio:1/1;"><i data-lucide="image"></i><span>제품 누끼 이미지</span></div>
+    <div class="hm-head"><h2>REVIEW</h2><div class="hm-tools"><div class="hm-arrows"><button type="button" data-prev aria-label="리뷰 이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" data-next aria-label="리뷰 다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div>
+    <div class="hm-sl" data-loop data-auto="4000"><div class="hm-vp"><div class="hm-track"><article class="hm-rv"><img src="assets/home-review-1.webp" alt="미숫가루 맛 그대로예요 후기 사진" loading="lazy" width="640" height="480">
+<div class="hm-rv-b"><div class="hm-stars" role="img" aria-label="별점 5점 중 5점"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+<h3>미숫가루 맛 그대로예요</h3><p>어릴 때 먹던 미숫가루 맛이 나서 물에만 타도 고소합니다. 달지 않아서 아침에 마시기 좋아요.</p><div class="who"><b>김**</b> · 28개입 구매</div></div></article><article class="hm-rv"><img src="assets/home-review-2.webp" alt="가방에 넣고 다녀요 후기 사진" loading="lazy" width="640" height="480">
+<div class="hm-rv-b"><div class="hm-stars" role="img" aria-label="별점 5점 중 5점"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+<h3>가방에 넣고 다녀요</h3><p>파우치에 물을 붓고 흔들면 돼서 쉐이커를 따로 챙기지 않습니다. 출근길 가방에 하나씩 넣어 둬요.</p><div class="who"><b>이**</b> · 7개입 구매</div></div></article><article class="hm-rv"><img src="assets/home-review-3.webp" alt="덩어리 없이 잘 풀려요 후기 사진" loading="lazy" width="640" height="480">
+<div class="hm-rv-b"><div class="hm-stars" role="img" aria-label="별점 5점 중 4점"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star" class=off></i></div>
+<h3>덩어리 없이 잘 풀려요</h3><p>물 붓고 15초 정도 흔들면 잘 풀립니다. 진하게 마시고 싶어서 물은 조금 적게 넣어요.</p><div class="who"><b>박**</b> · 28개입 구매</div></div></article><article class="hm-rv"><img src="assets/home-review-4.webp" alt="성분표를 보고 골랐어요 후기 사진" loading="lazy" width="640" height="480">
+<div class="hm-rv-b"><div class="hm-stars" role="img" aria-label="별점 5점 중 5점"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+<h3>성분표를 보고 골랐어요</h3><p>원료와 함량이 다 적혀 있어서 비교하기 쉬웠습니다. 대두와 우유가 들어가지 않은 점도 확인했어요.</p><div class="who"><b>최**</b> · 70개입 구매</div></div></article><article class="hm-rv"><img src="assets/home-review-5.webp" alt="달지 않아서 좋아요 후기 사진" loading="lazy" width="640" height="480">
+<div class="hm-rv-b"><div class="hm-stars" role="img" aria-label="별점 5점 중 5점"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+<h3>달지 않아서 좋아요</h3><p>단맛이 강한 쉐이크는 금방 질렸는데 이건 담백해서 계속 마시게 됩니다.</p><div class="who"><b>정**</b> · 28개입 구매</div></div></article><article class="hm-rv"><img src="assets/home-review-6.webp" alt="7포로 먼저 먹어 봤어요 후기 사진" loading="lazy" width="640" height="480">
+<div class="hm-rv-b"><div class="hm-stars" role="img" aria-label="별점 5점 중 4점"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star" class=off></i></div>
+<h3>7포로 먼저 먹어 봤어요</h3><p>맛이 맞는지 보려고 7포부터 주문했습니다. 입에 맞아서 다음에는 28포로 주문하려고요.</p><div class="who"><b>강**</b> · 7개입 구매</div></div></article><article class="hm-rv"><img src="assets/home-review-7.webp" alt="운동 가방에 한 포 후기 사진" loading="lazy" width="640" height="480">
+<div class="hm-rv-b"><div class="hm-stars" role="img" aria-label="별점 5점 중 5점"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+<h3>운동 가방에 한 포</h3><p>한 포씩 들어 있어서 챙기기 편합니다. 운동 끝나고 물만 받아서 흔들어 마셔요.</p><div class="who"><b>조**</b> · 70개입 구매</div></div></article><article class="hm-rv"><img src="assets/home-review-8.webp" alt="부모님께도 보내 드렸어요 후기 사진" loading="lazy" width="640" height="480">
+<div class="hm-rv-b"><div class="hm-stars" role="img" aria-label="별점 5점 중 5점"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+<h3>부모님께도 보내 드렸어요</h3><p>미숫가루 맛이라 부모님도 잘 드십니다. 물 양으로 농도를 맞출 수 있어서 좋다고 하세요.</p><div class="who"><b>윤**</b> · 28개입 구매</div></div></article></div></div></div>
   </div>
 </section>
 
@@ -541,6 +669,7 @@ footer.box-only .ft-box{margin-top:0}
   <picture class="ft-bg"><source media="(max-width:768px)" srcset="assets/footer-bag-m.webp"><img src="assets/footer-bag.webp" alt="가방에서 앳워터 쉐이크 파우치를 꺼내는 손" loading="lazy" width="2720" height="1530"></picture>
   <div class="ft-intro">
     <p class="ft-title">Contact Us</p>
+    <p class="ft-lead">제휴 및 입점 문의는 아래 버튼으로 남겨 주세요.</p>
     <a class="ft-cta" href="P08-contact.html">문의하기<span><i data-lucide="arrow-right"></i></span></a>
   </div>
   <div class="ft-stage"></div>
@@ -572,7 +701,10 @@ if(topBtn)topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 const lg=document.getElementById('lang'),lb=document.getElementById('langBtn');if(lg&&lb){lb.onclick=e=>{e.stopPropagation();const o=lg.classList.toggle('open');lb.setAttribute('aria-expanded',o)};lg.querySelectorAll('.lang-box a').forEach(a=>a.onclick=e=>{e.preventDefault();lg.querySelectorAll('.lang-box a').forEach(x=>x.classList.remove('on'));a.classList.add('on');lg.classList.remove('open')});document.addEventListener('click',e=>{if(!lg.contains(e.target))lg.classList.remove('open')})}
 // 사이드 메뉴
 (()=>{const r=document.documentElement,hb=document.getElementById('hamburger'),d=document.getElementById('drawer'),x=document.getElementById('drawerClose');
-const set=o=>{r.classList.toggle('drawer-open',o);hb.setAttribute('aria-expanded',o);d.inert=!o;if(o)setTimeout(()=>x.focus(),60);else hb.focus({preventScroll:true})};
+// 하위 메뉴는 열 때마다 접힌 상태로 시작하고, 상위 메뉴를 누르면 펼쳐진다
+const subs=[...d.querySelectorAll('button.d1')],sub=(b,o)=>{b.setAttribute('aria-expanded',o);document.getElementById(b.getAttribute('aria-controls')).hidden=!o};
+subs.forEach(b=>b.onclick=()=>sub(b,b.getAttribute('aria-expanded')!=='true'));
+const set=o=>{if(o)subs.forEach(b=>sub(b,false));r.classList.toggle('drawer-open',o);hb.setAttribute('aria-expanded',o);d.inert=!o;if(o)setTimeout(()=>x.focus(),60);else hb.focus({preventScroll:true})};
 hb.onclick=()=>set(true);x.onclick=()=>set(false);document.getElementById('drawerDim').onclick=()=>set(false);
 document.addEventListener('keydown',e=>{if(!r.classList.contains('drawer-open'))return;if(e.key==='Escape')set(false);
  if(e.key==='Tab'){const a=[...d.querySelectorAll('a,button')],f=a[0],l=a[a.length-1];if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}});
@@ -598,6 +730,68 @@ const m=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><def
 w.innerHTML=`<svg><filter id="ftGlass" x="0" y="0" width="${W}" height="${H}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,${encodeURIComponent(m)}" x="0" y="0" width="${W}" height="${H}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="90" xChannelSelector="R" yChannelSelector="B"/></filter></svg>`;
 b.style.backdropFilter='blur(5px) url(#ftGlass) blur(5px) saturate(170%)'};
 new ResizeObserver(draw).observe(b);})();
+
+// 샵: 찜 (화면 확인용이라 페이지를 옮기면 처음으로 돌아간다)
+document.querySelectorAll('.shop-card .like').forEach(h=>h.onclick=()=>h.setAttribute('aria-pressed',h.getAttribute('aria-pressed')!=='true'));
+
+// 메인: 상단 메뉴는 맨 위에서만 투명하고, 조금이라도 내리면 바로 원래 배경색
+(()=>{const n=document.getElementById('nav'),f=()=>n.classList.toggle('solid',scrollY>0);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+
+// 메인 히어로: 사진 3장이 5초마다 서서히 바뀐다. 이전·멈춤·다음 버튼, 좌우로 밀기
+(()=>{const h=document.querySelector('.hm-hero');if(!h)return;
+const sl=[...h.querySelectorAll('.hm-slide')],nav=document.getElementById('nav'),plays=[...h.querySelectorAll('.hm-play')];
+let i=0,t=null,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const show=n=>{i=(n+sl.length)%sl.length;sl.forEach((s,k)=>{const on=k===i;s.classList.toggle('on',on);s.inert=!on;s.setAttribute('aria-hidden',!on)});nav.classList.toggle('on-light',sl[i].classList.contains('light'))};
+const play=()=>{clearInterval(t);if(!paused)t=setInterval(()=>{if(!document.hidden)show(i+1)},5000)};
+const mark=()=>plays.forEach(b=>{b.setAttribute('aria-pressed',paused);b.setAttribute('aria-label',paused?'자동 전환 시작':'자동 전환 멈춤')});
+const move=d=>{const f=h.contains(document.activeElement)?document.activeElement.className:'';show(i+d);play();if(f){const b=[...sl[i].querySelectorAll('button')].find(x=>x.className===f);if(b)b.focus({preventScroll:true})}};
+h.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>move(+b.dataset.go));
+plays.forEach(b=>b.onclick=()=>{paused=!paused;mark();play();const s=sl[i].querySelector('.hm-play');if(s)s.focus({preventScroll:true})});
+let x0=null,y0=0;h.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+h.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1)},{passive:true});
+show(0);mark();play()})();
+
+// 카드 슬라이더: data-loop면 앞뒤에 복제본을 붙여 끝없이 돌고, data-auto(밀리초)면 저절로 넘어간다(마우스를 올리거나 초점이 들어가면 멈춤)
+document.querySelectorAll('.hm-sl').forEach(root=>{
+const vp=root.querySelector('.hm-vp'),tr=root.querySelector('.hm-track'),items=[...tr.children],n=items.length;if(!n)return;
+const loop=root.hasAttribute('data-loop'),auto=+root.dataset.auto||0,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const scope=root.closest('section')||root,prev=scope.querySelector('[data-prev]'),next=scope.querySelector('[data-next]'),dotBox=root.querySelector('.hm-dots');
+if(loop){const cp=()=>items.map(e=>{const c=e.cloneNode(true);c.setAttribute('aria-hidden','true');c.inert=true;return c});tr.prepend(...cp());tr.append(...cp())}
+const dots=dotBox?items.map((_,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(k+1)+'번 보기');b.onclick=()=>{go(k);restart()};dotBox.append(b);return b}):[];
+let p=0,step=0,max=0,timer=null,hold=false;
+const base=()=>loop?n:0;
+const measure=()=>{const a=tr.children[0],b=tr.children[1];step=b?b.getBoundingClientRect().left-a.getBoundingClientRect().left:a.getBoundingClientRect().width;const l=tr.lastElementChild.getBoundingClientRect();max=Math.max(0,l.right-tr.getBoundingClientRect().left+parseFloat(getComputedStyle(tr).paddingRight)-vp.clientWidth)};
+const offset=q=>{const x=(q+base())*step;return loop?x:Math.min(x,max)};
+const last=()=>step?Math.max(0,Math.ceil(max/step-.02)):0;
+const paint=(anim)=>{if(!anim){tr.style.transition='none'}tr.style.transform=`translate3d(${-offset(p)}px,0,0)`;if(!anim){tr.offsetWidth;tr.style.transition=''}
+ const cur=((p%n)+n)%n;dots.forEach((d,k)=>d.setAttribute('aria-current',k===cur));
+ if(!loop){if(prev)prev.disabled=p<=0;if(next)next.disabled=p>=last()}};
+const go=q=>{if(!loop)q=Math.max(0,Math.min(q,last()));p=q;paint(!still);if(still)wrap()};
+const wrap=()=>{if(loop&&(p<0||p>=n)){p=((p%n)+n)%n;paint(false)}};
+tr.addEventListener('transitionend',e=>{if(e.target===tr&&e.propertyName==='transform')wrap()});
+const restart=()=>{clearInterval(timer);if(auto&&!still)timer=setInterval(()=>{if(!hold&&!document.hidden){wrap();go(p+1)}},auto)};
+if(prev)prev.onclick=()=>{wrap();go(p-1);restart()};if(next)next.onclick=()=>{wrap();go(p+1);restart()};
+root.addEventListener('mouseenter',()=>hold=true);root.addEventListener('mouseleave',()=>hold=false);
+root.addEventListener('focusin',()=>hold=true);root.addEventListener('focusout',()=>hold=root.matches(':hover'));
+// 끌어서 넘기기
+let sx=null,sy=0,dx=0,drag=false,moved=false;
+vp.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;wrap();sx=e.clientX;sy=e.clientY;dx=0;drag=false;moved=false;hold=true});
+addEventListener('pointermove',e=>{if(sx===null)return;dx=e.clientX-sx;const dy=e.clientY-sy;
+ if(!drag){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){sx=null;hold=false;return}drag=true;moved=true;tr.classList.add('drag')}
+ let x=offset(p)-dx;if(!loop)x=Math.max(-60,Math.min(max+60,x));tr.style.transform=`translate3d(${-x}px,0,0)`});
+const end=()=>{if(sx===null)return;sx=null;hold=false;if(!drag)return;drag=false;tr.classList.remove('drag');
+ const k=Math.abs(dx)>Math.min(80,step*.18)?Math.max(1,Math.round(Math.abs(dx)/step)):0;go(p+(dx<0?k:-k));restart()};
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
+vp.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+vp.addEventListener('dragstart',e=>e.preventDefault());
+new ResizeObserver(()=>{measure();if(!loop)p=Math.min(p,last());paint(false)}).observe(vp);
+measure();paint(false);restart()});
+
+// 푸터가 본문을 덮는 효과: 본문의 끝이 화면 아래에 닿으면 멈추도록 높이를 알려 준다(탭을 바꾸면 높이도 바뀐다)
+(()=>{const m=document.querySelector('main'),set=()=>m.style.setProperty('--mh',m.offsetHeight+'px');set();
+if('ResizeObserver' in window)new ResizeObserver(set).observe(m);else addEventListener('resize',set);
+// 멈춰 있는 동안에는 섹션 위치가 어긋나므로, 페이지 안 링크를 누를 때 잠깐 풀어 제자리로 가게 한다
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(a&&a.hash.length>1&&a.pathname===location.pathname){m.style.position='static';setTimeout(()=>m.style.position='',120)}},true)})();
 </script>
 </body>
 </html>
