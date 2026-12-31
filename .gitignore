@@ -1,0 +1,7 @@
+.DS_Store
+# 페이지에서 쓰지 않는 파일(로컬에만 둔다)
+assets/about-hero.webp
+assets/logo-atwater.svg
+assets/pouch-back.webp
+assets/research-wordmark.svg
+assets/st-wide.webp
